@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account – ShopZone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary:       #0d2b55;
+      --primary-light: #1a4480;
+      --accent:        #f97316;
+      --accent-hover:  #ea6a05;
+      --bg:            #f1f3f6;
+      --bg-card:       #ffffff;
+      --text-main:     #1a1a2e;
+      --text-muted:    #6b7280;
+      --border:        #e2e8f0;
+      --error:         #ef4444;
+      --success:       #10b981;
+      --shadow-sm:     0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:     0 6px 20px rgba(0,0,0,.12);
+      --shadow-lg:     0 16px 48px rgba(0,0,0,.18);
+      --radius-sm:     6px;
+      --radius-md:     12px;
+      --font:          'Poppins', sans-serif;
+      --nav-h:         64px;
+      --transition:    0.25s ease;
+    }
+    body.dark-theme {
+      --bg:        #111827;
+      --bg-card:   #1f2937;
+      --text-main: #f9fafb;
+      --text-muted:#9ca3af;
+      --border:    #374151;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--primary); height: var(--nav-h);
+      display: flex; align-items: center; padding: 0 24px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.25);
+      position: sticky; top: 0; z-index: 1000; gap: 16px;
+    }
+    .nav-logo { font-size: 1.5rem; font-weight: 900; color: #fff; letter-spacing: -1px; margin-right: auto; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2px; }
+    .nav-link {
+      color: rgba(255,255,255,.75); font-size: 13.5px; font-weight: 500;
+      padding: 8px 12px; border-radius: var(--radius-sm); transition: all var(--transition);
+    }
+    .nav-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .nav-link.active { color: var(--accent); background: rgba(249,115,22,.12); }
+    .nav-icons { display: flex; gap: 4px; }
+    .nav-icon-btn {
+      background: rgba(255,255,255,.08); border: none; color: #fff;
+      width: 38px; height: 38px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 15px; transition: background var(--transition); position: relative;
+    }
+    .nav-icon-btn:hover { background: rgba(255,255,255,.2); }
+    .nav-badge {
+      position: absolute; top: 4px; right: 4px;
+      background: var(--accent); color: #fff; font-size: 9px; font-weight: 700;
+      width: 16px; height: 16px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-hamburger { display: none; background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
+    .mobile-nav { display: none; flex-direction: column; background: var(--primary); padding: 12px 16px 20px; gap: 4px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav .nav-link { display: block; padding: 10px 14px; }
+
+    /* ── PAGE LAYOUT ── */
+    .auth-page {
+      min-height: calc(100vh - var(--nav-h));
+      display: flex; align-items: stretch;
+    }
+
+    /* Left panel */
+    .auth-panel {
+      flex: 1;
+      background: linear-gradient(145deg, #0d2b55 0%, #1a4480 60%, #0d2b55 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 60px 48px; position: relative; overflow: hidden;
+    }
+    .auth-panel::before {
+      content: ''; position: absolute; top: -120px; right: -120px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(249,115,22,.18) 0%, transparent 70%);
+    }
+    .auth-panel::after {
+      content: ''; position: absolute; bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,.05) 0%, transparent 70%);
+    }
+    .panel-content { position: relative; z-index: 1; text-align: center; color: #fff; }
+    .panel-logo { font-size: 2.5rem; font-weight: 900; letter-spacing: -1.5px; margin-bottom: 12px; }
+    .panel-logo span { color: var(--accent); }
+    .panel-tagline { font-size: 1rem; color: rgba(255,255,255,.75); margin-bottom: 40px; font-weight: 300; }
+
+    /* Steps indicator on panel */
+    .steps { display: flex; flex-direction: column; gap: 0; width: 260px; }
+    .step {
+      display: flex; align-items: flex-start; gap: 16px;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: ''; position: absolute;
+      left: 19px; top: 42px;
+      width: 2px; height: 32px;
+      background: rgba(255,255,255,.15);
+    }
+    .step-num {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      border: 2px solid rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: rgba(255,255,255,.6);
+      transition: all var(--transition);
+    }
+    .step.active .step-num { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .step.done  .step-num { background: var(--success); border-color: var(--success); color: #fff; }
+    .step-info { padding: 8px 0 24px; }
+    .step-title { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.9); }
+    .step-desc  { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 2px; }
+
+    /* Right form panel */
+    .auth-form-wrap {
+      flex: 0 0 520px;
+      background: var(--bg-card);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      padding: 48px; overflow-y: auto;
+    }
+    .auth-form-wrap .form-container { width: 100%; max-width: 420px; }
+
+    .form-header { margin-bottom: 28px; }
+    .form-header h1 { font-size: 1.7rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; }
+    .form-header p  { font-size: 13.5px; color: var(--text-muted); margin-top: 6px; }
+    .form-header p a { color: var(--accent); font-weight: 600; }
+    .form-header p a:hover { text-decoration: underline; }
+
+    /* ── FORM ELEMENTS ── */
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group { margin-bottom: 18px; position: relative; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+
+    .input-wrap { position: relative; }
+    .input-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); font-size: 14px; pointer-events: none;
+      transition: color var(--transition);
+    }
+    .form-input {
+      width: 100%; padding: 10px 14px 10px 40px;
+      border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      font-family: var(--font); font-size: 14px; color: var(--text-main);
+      background: var(--bg-card);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13,43,85,.1); }
+    .form-input:focus ~ .input-icon,
+    .input-wrap:focus-within .input-icon { color: var(--primary); }
+    .form-input.is-error   { border-color: var(--error); }
+    .form-input.is-success { border-color: var(--success); }
+    .form-input.is-error:focus { box-shadow: 0 0 0 3px rgba(239,68,68,.1); }
+
+    .pwd-toggle {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: var(--text-muted); font-size: 14px; transition: color var(--transition);
+    }
+    .pwd-toggle:hover { color: var(--primary); }
+
+    .field-msg {
+      font-size: 12px; margin-top: 5px;
+      display: none; align-items: center; gap: 5px; font-weight: 500;
+    }
+    .field-msg.show { display: flex; }
+    .field-msg.error   { color: var(--error); }
+    .field-msg.success { color: var(--success); }
+
+    /* Password strength */
+    .strength-wrap { margin-top: 8px; }
+    .strength-track { height: 5px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .strength-fill  { height: 100%; width: 0; border-radius: 4px; transition: width .35s ease, background .35s ease; }
+    .strength-label { font-size: 11px; font-weight: 600; margin-top: 4px; color: var(--text-muted); }
+
+    /* Terms checkbox */
+    .terms-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 22px; }
+    .terms-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .terms-row label { font-size: 13px; color: var(--text-muted); cursor: pointer; }
+    .terms-row label a { color: var(--accent); font-weight: 600; }
+    .terms-row label a:hover { text-decoration: underline; }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%; padding: 13px;
+      background: var(--accent); color: #fff; border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font); font-size: 15px; font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+    .btn-submit:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,.35); }
+    .btn-submit.loading { pointer-events: none; opacity: .8; }
+
+    /* Divider */
+    .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--text-muted); font-size: 13px; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Social */
+    .social-btns { display: flex; gap: 12px; }
+    .btn-social {
+      flex: 1; padding: 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--bg-card); color: var(--text-main);
+      font-family: var(--font); font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all var(--transition);
+    }
+    .btn-social:hover { border-color: var(--primary); background: var(--bg); transform: translateY(-1px); }
+    .btn-social .fab { font-size: 16px; }
+    .btn-social .fa-google { color: #ea4335; }
+    .btn-social .fa-facebook-f { color: #1877f2; }
+
+    /* Success state overlay */
+    .success-screen {
+      display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 40px 0;
+    }
+    .success-screen.show { display: flex; }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: #f0fdf4; border: 3px solid #bbf7d0;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; color: var(--success);
+      margin-bottom: 24px;
+      animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .success-screen h2 { font-size: 1.5rem; font-weight: 800; color: var(--text-main); }
+    .success-screen p  { font-size: 14px; color: var(--text-muted); margin-top: 8px; max-width: 280px; }
+    .success-screen .btn-go {
+      margin-top: 28px; padding: 12px 32px;
+      background: var(--accent); color: #fff; border: none;
+      border-radius: var(--radius-sm); font-family: var(--font);
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .success-screen .btn-go:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+    /* Theme + Toast */
+    #theme-toggle {
+      position: fixed; bottom: 28px; left: 28px;
+      background: var(--primary); color: #fff; border: none;
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer; box-shadow: var(--shadow-md); z-index: 9998;
+      transition: background var(--transition), transform var(--transition);
+    }
+    #theme-toggle:hover { background: var(--accent); transform: scale(1.1) rotate(20deg); }
+    #toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--primary); color: #fff;
+      padding: 14px 20px; border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 500;
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+      z-index: 9999; max-width: 300px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast i { color: var(--accent); font-size: 18px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .auth-panel { display: none; }
+      .auth-form-wrap { flex: 1; padding: 40px 32px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: block; }
+      .form-row-2 { grid-template-columns: 1fr; gap: 0; }
+      .auth-form-wrap { padding: 32px 20px; }
+    }
+    @media (max-width: 480px) {
+      .social-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Shop<span>Zone</span></a>
+  <div class="nav-links">
+    <a href="index.html"    class="nav-link">Home</a>
+    <a href="products.html" class="nav-link">Products</a>
+    <a href="deals.html"    class="nav-link">Deals</a>
+    <a href="blog.html"     class="nav-link">Blog</a>
+    <a href="contact.html"  class="nav-link">Contact</a>
+  </div>
+  <div class="nav-icons">
+    <button class="nav-icon-btn" onclick="window.location='cart.html'" title="Cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="nav-badge" id="cart-count">0</span>
+    </button>
+    <button class="nav-icon-btn" title="Account">
+      <i class="fas fa-user"></i>
+    </button>
+  </div>
+  <button class="nav-hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars" id="hamburger-icon"></i></button>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html"    class="nav-link">Home</a>
+  <a href="products.html" class="nav-link">Products</a>
+  <a href="deals.html"    class="nav-link">Deals</a>
+  <a href="blog.html"     class="nav-link">Blog</a>
+  <a href="contact.html"  class="nav-link">Contact</a>
+</div>
+
+<!-- MAIN -->
+<div class="auth-page">
+
+  <!-- Left Panel with Steps -->
+  <div class="auth-panel">
+    <div class="panel-content">
+      <div class="panel-logo">Shop<span>Zone</span></div>
+      <p class="panel-tagline">Join millions of happy shoppers</p>
+      <div class="steps" id="steps-indicator">
+        <div class="step active" id="step-1">
+          <div class="step-num">1</div>
+          <div class="step-info">
+            <div class="step-title">Personal Info</div>
+            <div class="step-desc">Your name and email</div>
+          </div>
+        </div>
+        <div class="step" id="step-2">
+          <div class="step-num">2</div>
+          <div class="step-info">
+            <div class="step-title">Secure Password</div>
+            <div class="step-desc">Create a strong password</div>
+          </div>
+        </div>
+        <div class="step" id="step-3">
+          <div class="step-num">3</div>
+          <div class="step-info">
+            <div class="step-title">All Done!</div>
+            <div class="step-desc">Start shopping</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Form Panel -->
+  <div class="auth-form-wrap">
+    <div class="form-container">
+
+      <!-- REGISTRATION FORM -->
+      <div id="register-form">
+        <div class="form-header">
+          <h1>Create your account ✨</h1>
+          <p>Already have an account? <a href="login.html">Sign in here</a></p>
+        </div>
+
+        <!-- Row 1: First + Last Name -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="fname">First Name</label>
+            <div class="input-wrap">
+              <input type="text" id="fname" class="form-input" placeholder="John" oninput="clearError('fname')"/>
+              <i class="fas fa-user input-icon"></i>
+            </div>
+            <div class="field-msg error" id="fname-msg"><i class="fas fa-circle-exclamation"></i><span></span></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lname">Last Name</label>
+            <div class="input-wrap">
+              <input type="text" id="lname" class="form-input" placeholder="Doe" oninput="clearError('lname')"/>
+              <i class="fas fa-user input-icon"></i>
+            </div>
+            <div class="field-msg error" id="lname-msg"><i class="fas fa-circle-exclamation"></i><span></span></div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <div class="input-wrap">
+            <input type="text" id="email" class="form-input" placeholder="you@example.com" oninput="clearError('email')"/>
+            <i class="fas fa-envelope input-icon"></i>
+          </div>
+          <div class="field-msg error" id="email-msg"><i class="fas fa-circle-exclamation"></i><span></span></div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone Number</label>
+          <div class="input-wrap">
+            <input type="text" id="phone" class="form-input" placeholder="+20 1XX XXX XXXX" oninput="clearError('phone')"/>
+            <i class="fas fa-phone input-icon"></i>
+          </div>
+          <div class="field-msg error" id="phone-msg"><i class="fas fa-circle-exclamation"></i><span></span></div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="password" class="form-input" placeholder="Min. 8 characters"
+              oninput="clearError('password'); checkStrength(this.value)"/>
+            <i class="fas fa-lock input-icon"></i>
+            <button class="pwd-toggle" type="button" onclick="togglePassword('password', this)" tabindex="-1">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <!-- Password strength bar -->
+          <div class="strength-wrap">
+            <div class="strength-track"><div class="strength-fill" id="strength-fill"></div></div>
+            <div class="strength-label" id="strength-label">Enter a password</div>
+          </div>
+          <div class="field-msg error" id="password-msg"><i class="fas fa-circle-exclamation"></i><span></span></div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label class="form-label" for="confirm">Confirm Password</label>
+          <div class="input-wrap">
+            <input type="password" id="confirm" class="form-input" placeholder="Re-enter your password" oninput="clearError('confirm')"/>
+            <i class="fas fa-lock input-icon"></i>
+            <button class="pwd-toggle" type="button" onclick="togglePassword('confirm', this)" tabindex="-1">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="field-msg error" id="confirm-msg"><i class="fas fa-circle-exclamation"></i><span></span></div>
+        </div>
+
+        <!-- Terms -->
+        <div class="terms-row">
+          <input type="checkbox" id="terms" onchange="clearError('terms')"/>
+          <label for="terms">
+            I agree to ShopZone's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+        <div class="field-msg error" id="terms-msg" style="margin-top:-12px;margin-bottom:16px;">
+          <i class="fas fa-circle-exclamation"></i><span></span>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn-submit" id="register-btn" onclick="handleRegister()">
+          <i class="fas fa-user-plus"></i> Create My Account
+        </button>
+
+        <!-- Divider + Social -->
+        <div class="divider">or sign up with</div>
+        <div class="social-btns">
+          <button class="btn-social" onclick="showToast('Google signup coming soon!')">
+            <i class="fab fa-google"></i> Google
+          </button>
+          <button class="btn-social" onclick="showToast('Facebook signup coming soon!')">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </button>
+        </div>
+      </div><!-- /register-form -->
+
+      <!-- SUCCESS SCREEN (shown after registration) -->
+      <div class="success-screen" id="success-screen">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h2>Account Created! 🎉</h2>
+        <p>Welcome to ShopZone! Your account is ready. Start exploring thousands of products.</p>
+        <button class="btn-go" onclick="window.location.href='index.html'">
+          <i class="fas fa-shopping-bag"></i> Start Shopping
+        </button>
+      </div>
+
+    </div><!-- /form-container -->
+  </div><!-- /auth-form-wrap -->
+
+</div><!-- /auth-page -->
+
+<!-- Theme Toggle -->
+<button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+  <i class="fas fa-moon" id="theme-icon"></i>
+</button>
+
+<!-- Toast -->
+<div id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script>
+  /* ── Cart badge ── */
+  document.getElementById('cart-count').textContent = localStorage.getItem('cartCount') || '0';
+
+  /* ── Password Strength Checker ── */
+  function checkStrength(val) {
+    const fill  = document.getElementById('strength-fill');
+    const label = document.getElementById('strength-label');
+    let score = 0;
+    if (val.length >= 8)            score++;
+    if (/[A-Z]/.test(val))          score++;
+    if (/[0-9]/.test(val))          score++;
+    if (/[^A-Za-z0-9]/.test(val))   score++;
+
+    const levels = [
+      { pct: '0%',   bg: '',          txt: 'Enter a password' },
+      { pct: '25%',  bg: '#ef4444',   txt: 'Weak' },
+      { pct: '50%',  bg: '#f97316',   txt: 'Fair' },
+      { pct: '75%',  bg: '#f59e0b',   txt: 'Good' },
+      { pct: '100%', bg: '#10b981',   txt: 'Strong ✓' },
+    ];
+    const lv = val.length === 0 ? levels[0] : levels[score];
+    fill.style.width      = lv.pct;
+    fill.style.background = lv.bg;
+    label.textContent     = lv.txt;
+    label.style.color     = lv.bg || 'var(--text-muted)';
+  }
+
+  /* ── Custom Registration Validation (No HTML5 built-in) ── */
+  function handleRegister() {
+    let valid = true;
+
+    const fname   = document.getElementById('fname').value.trim();
+    const lname   = document.getElementById('lname').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const phone   = document.getElementById('phone').value.trim();
+    const pass    = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm').value;
+    const terms   = document.getElementById('terms').checked;
+
+    /* First Name */
+    if (!fname) {
+      showError('fname', 'First name is required.'); valid = false;
+    } else if (fname.length < 2) {
+      showError('fname', 'First name must be at least 2 characters.'); valid = false;
+    }
+
+    /* Last Name */
+    if (!lname) {
+      showError('lname', 'Last name is required.'); valid = false;
+    } else if (lname.length < 2) {
+      showError('lname', 'Last name must be at least 2 characters.'); valid = false;
+    }
+
+    /* Email */
+    if (!email) {
+      showError('email', 'Email address is required.'); valid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('email', 'Please enter a valid email address.'); valid = false;
+    }
+
+    /* Phone */
+    if (!phone) {
+      showError('phone', 'Phone number is required.'); valid = false;
+    } else if (!/^[\d\s\+\-\(\)]{7,15}$/.test(phone)) {
+      showError('phone', 'Please enter a valid phone number.'); valid = false;
+    }
+
+    /* Password */
+    if (!pass) {
+      showError('password', 'Password is required.'); valid = false;
+    } else if (pass.length < 8) {
+      showError('password', 'Password must be at least 8 characters.'); valid = false;
+    } else if (!/[A-Z]/.test(pass)) {
+      showError('password', 'Password must contain at least one uppercase letter.'); valid = false;
+    } else if (!/[0-9]/.test(pass)) {
+      showError('password', 'Password must contain at least one number.'); valid = false;
+    }
+
+    /* Confirm Password */
+    if (!confirm) {
+      showError('confirm', 'Please confirm your password.'); valid = false;
+    } else if (pass !== confirm) {
+      showError('confirm', 'Passwords do not match.'); valid = false;
+    }
+
+    /* Terms */
+    if (!terms) {
+      showError('terms', 'You must agree to the Terms of Service to continue.'); valid = false;
+    }
+
+    if (!valid) return;
+
+    /* Simulate loading */
+    const btn = document.getElementById('register-btn');
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+
+    /* Update steps */
+    setStepDone(1);
+    setTimeout(() => setStepDone(2), 600);
+
+    setTimeout(() => {
+      /* Success */
+      setStepDone(2);
+      setStepActive(3);
+      document.getElementById('register-form').style.display = 'none';
+      document.getElementById('success-screen').classList.add('show');
+      localStorage.setItem('loggedIn', 'true');
+      localStorage.setItem('userEmail', email);
+    }, 1800);
+  }
+
+  /* ── Step helpers ── */
+  function setStepDone(n) {
+    const el = document.getElementById('step-' + n);
+    el.classList.remove('active');
+    el.classList.add('done');
+    el.querySelector('.step-num').innerHTML = '<i class="fas fa-check" style="font-size:13px"></i>';
+  }
+  function setStepActive(n) {
+    const el = document.getElementById('step-' + n);
+    el.classList.add('active');
+  }
+
+  /* ── Error helpers ── */
+  function showError(id, msg) {
+    const input = document.getElementById(id);
+    const msgEl = document.getElementById(id + '-msg');
+    if (input) input.classList.add('is-error');
+    if (msgEl) { msgEl.querySelector('span').textContent = msg; msgEl.classList.add('show'); }
+  }
+  function clearError(id) {
+    const input = document.getElementById(id);
+    const msgEl = document.getElementById(id + '-msg');
+    if (input) input.classList.remove('is-error');
+    if (msgEl) msgEl.classList.remove('show');
+  }
+
+  /* ── Password toggle ── */
+  function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    const icon  = btn.querySelector('i');
+    if (input.type === 'password') { input.type = 'text'; icon.className = 'fas fa-eye-slash'; }
+    else                           { input.type = 'password'; icon.className = 'fas fa-eye'; }
+  }
+
+  /* ── Mobile Nav ── */
+  function toggleMobileNav() {
+    const nav  = document.getElementById('mobile-nav');
+    const icon = document.getElementById('hamburger-icon');
+    nav.classList.toggle('open');
+    icon.className = nav.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+  }
+
+  /* ── Theme ── */
+  function toggleTheme() {
+    document.body.classList.toggle('dark-theme');
+    const isDark = document.body.classList.contains('dark-theme');
+    document.getElementById('theme-icon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-theme');
+    document.getElementById('theme-icon').className = 'fas fa-sun';
+  }
+
+  /* ── Toast ── */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+</script>
+</body>
+</html>

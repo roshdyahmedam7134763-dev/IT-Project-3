@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home – ShopZone</title>
+
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* ============================================================
+       ROOT VARIABLES  (shared with style.css)
+    ============================================================ */
+    :root {
+      --primary:       #0d2b55;
+      --primary-light: #1a4480;
+      --secondary:     #ffffff;
+      --accent:        #f97316;
+      --accent-hover:  #ea6a05;
+      --bg:            #f1f3f6;
+      --bg-card:       #ffffff;
+      --text-main:     #1a1a2e;
+      --text-muted:    #6b7280;
+      --border:        #e2e8f0;
+      --shadow-sm:     0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:     0 6px 20px rgba(0,0,0,.12);
+      --shadow-lg:     0 16px 48px rgba(0,0,0,.18);
+      --radius-sm:     6px;
+      --radius-md:     12px;
+      --radius-lg:     20px;
+      --font:          'Poppins', sans-serif;
+      --nav-h:         64px;
+      --transition:    0.25s ease;
+    }
+
+    /* Dark Theme Variables */
+    body.dark-theme {
+      --bg:        #111827;
+      --bg-card:   #1f2937;
+      --text-main: #f9fafb;
+      --text-muted:#9ca3af;
+      --border:    #374151;
+      --primary:   #1e3a5f;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar {
+      background: var(--primary);
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.25);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      gap: 16px;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -1px;
+      margin-right: auto;
+      white-space: nowrap;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    /* Search Bar in Navbar */
+    .nav-search {
+      flex: 1;
+      max-width: 400px;
+      display: flex;
+      background: rgba(255,255,255,.1);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,.15);
+      transition: border-color var(--transition);
+    }
+    .nav-search:focus-within { border-color: var(--accent); }
+    .nav-search input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 8px 14px;
+      color: #fff;
+      font-family: var(--font);
+      font-size: 13px;
+    }
+    .nav-search input::placeholder { color: rgba(255,255,255,.5); }
+    .nav-search button {
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      padding: 0 14px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background var(--transition);
+    }
+    .nav-search button:hover { background: var(--accent-hover); }
+
+    .nav-links {
+      display: flex;
+      gap: 2px;
+    }
+    .nav-link {
+      color: rgba(255,255,255,.75);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .nav-link.active { color: var(--accent); background: rgba(249,115,22,.12); }
+
+    .nav-icons {
+      display: flex;
+      gap: 4px;
+    }
+    .nav-icon-btn {
+      background: rgba(255,255,255,.08);
+      border: none;
+      color: #fff;
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background var(--transition);
+      position: relative;
+    }
+    .nav-icon-btn:hover { background: rgba(255,255,255,.2); }
+    .nav-badge {
+      position: absolute; top: 4px; right: 4px;
+      background: var(--accent);
+      color: #fff; font-size: 9px; font-weight: 700;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Hamburger (mobile) */
+    .nav-hamburger {
+      display: none;
+      background: none; border: none;
+      color: #fff; font-size: 20px; cursor: pointer;
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--primary);
+      padding: 12px 16px 20px;
+      gap: 4px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav .nav-link { display: block; padding: 10px 14px; border-radius: var(--radius-sm); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, #0d2b55 0%, #1a4480 50%, #0d2b55 100%);
+      padding: 80px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Decorative shapes */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(249,115,22,.15) 0%, transparent 70%);
+      top: -200px; right: -100px;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,255,255,.05) 0%, transparent 70%);
+      bottom: -100px; left: -80px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-text { flex: 1; z-index: 1; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(249,115,22,.2);
+      color: var(--accent);
+      border: 1px solid rgba(249,115,22,.3);
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: fadeInDown 0.6s ease both;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+      animation: fadeInDown 0.6s ease 0.1s both;
+    }
+    .hero-title span { color: var(--accent); }
+
+    .hero-desc {
+      color: rgba(255,255,255,.7);
+      font-size: 15px;
+      max-width: 440px;
+      margin-bottom: 36px;
+      animation: fadeInDown 0.6s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeInDown 0.6s ease 0.3s both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      animation: fadeInDown 0.6s ease 0.4s both;
+    }
+    .hero-stat-item { }
+    .hero-stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-stat-num span { color: var(--accent); }
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,.55);
+      margin-top: 2px;
+    }
+
+    /* Hero visual side */
+    .hero-visual {
+      flex: 0 0 380px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      z-index: 1;
+      animation: fadeInRight 0.7s ease 0.3s both;
+    }
+    .hero-card {
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform var(--transition);
+    }
+    .hero-card:hover { transform: translateY(-4px); }
+    .hero-card:nth-child(1) { margin-top: 24px; }
+    .hero-card:nth-child(3) { margin-top: -24px; }
+    .hero-card-icon {
+      width: 44px; height: 44px;
+      background: var(--accent);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 18px;
+    }
+    .hero-card-name { font-size: 13px; font-weight: 600; color: #fff; }
+    .hero-card-price { font-size: 12px; color: rgba(255,255,255,.6); }
+    .hero-card-price b { color: var(--accent); font-size: 14px; }
+
+    /* ============================================================
+       SECTION COMMON
+    ============================================================ */
+    .section { padding: 72px 0; }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+    .section-title span { color: var(--accent); }
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .section-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex; align-items: center; gap: 6px;
+      transition: gap var(--transition);
+    }
+    .section-link:hover { gap: 10px; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(249,115,22,.4);
+    }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,.4);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,.1);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-sm  { padding: 7px 16px; font-size: 13px; }
+    .btn-lg  { padding: 14px 32px; font-size: 16px; }
+
+    /* ============================================================
+       CATEGORIES STRIP
+    ============================================================ */
+    .categories-strip {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+    }
+    .cat-list {
+      display: flex;
+      overflow-x: auto;
+      gap: 0;
+      scrollbar-width: none;
+    }
+    .cat-list::-webkit-scrollbar { display: none; }
+    .cat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 28px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      min-width: 90px;
+    }
+    .cat-item:hover { color: var(--primary); border-color: var(--primary-light); }
+    .cat-item.active { color: var(--accent); border-color: var(--accent); }
+    .cat-item i {
+      font-size: 22px;
+      transition: transform var(--transition);
+    }
+    .cat-item:hover i, .cat-item.active i { transform: scale(1.15); }
+
+    /* ============================================================
+       PROMO BANNER
+    ============================================================ */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+    .promo-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      padding: 36px;
+      color: #fff;
+    }
+    .promo-card.big {
+      background: linear-gradient(135deg, #0d2b55 0%, #1a4480 100%);
+    }
+    .promo-card.small-1 {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      min-height: 100px;
+    }
+    .promo-card.small-2 {
+      background: linear-gradient(135deg, #1a4480 0%, #0d2b55 100%);
+    }
+
+    .promo-card .promo-deco {
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .promo-card .promo-deco2 {
+      position: absolute;
+      right: 40px; bottom: -60px;
+      width: 160px; height: 160px;
+      background: rgba(255,255,255,.04);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .promo-content { position: relative; z-index: 1; }
+    .promo-label {
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 2px;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 8px;
+    }
+    .promo-title {
+      font-size: 1.7rem; font-weight: 800;
+      line-height: 1.2; margin-bottom: 8px;
+    }
+    .promo-desc { font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 20px; }
+    .promo-discount {
+      font-size: 2.5rem; font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .promo-card.small-1 .promo-discount { color: #fff; }
+
+    .promo-side { display: flex; flex-direction: column; gap: 20px; }
+
+    /* ============================================================
+       PRODUCT CARDS
+    ============================================================ */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      border: 1px solid var(--border);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--accent); color: #fff;
+      font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 20px;
+      z-index: 1;
+    }
+    .card-badge.new { background: #10b981; }
+
+    .card-wish {
+      position: absolute; top: 10px; right: 10px;
+      background: #fff; border: none;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-muted);
+      font-size: 14px; box-shadow: var(--shadow-sm);
+      transition: color var(--transition), transform var(--transition);
+      z-index: 1;
+    }
+    .card-wish:hover { color: #e74c3c; transform: scale(1.1); }
+    .card-wish.active { color: #e74c3c; }
+
+    .card-img {
+      width: 100%; height: 180px;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--primary-light); font-size: 52px;
+      transition: transform 0.4s ease;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .card-img img { transform: scale(1.08); }
+    .product-card:hover .card-img { transform: scale(1.0); }
+
+    /* Caption style — Image links with captions */
+    .card-caption {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 5px 10px 0;
+      font-style: italic;
+      line-height: 1.4;
+    }
+    .card-img-link {
+      display: block;
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+      overflow: hidden;
+    }
+
+    .card-body { padding: 14px 16px 16px; }
+    .card-cat {
+      font-size: 11px; color: var(--text-muted);
+      font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .card-title {
+      font-size: 14px; font-weight: 600;
+      margin: 4px 0 6px; line-height: 1.4;
+      color: var(--text-main);
+    }
+    .card-stars {
+      color: #f59e0b; font-size: 12px;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .card-stars span { color: var(--text-muted); font-size: 11px; margin-left: 2px; }
+
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 10px;
+    }
+    .card-price { font-size: 1.05rem; font-weight: 700; color: var(--primary); }
+    .dark-theme .card-price { color: #60a5fa; }
+    .card-price-old {
+      font-size: 12px; color: var(--text-muted);
+      text-decoration: line-through; margin-right: 4px;
+    }
+    .card-add {
+      background: var(--accent); color: #fff;
+      border: none; width: 34px; height: 34px;
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .card-add:hover { background: var(--accent-hover); transform: scale(1.1) rotate(90deg); }
+
+    /* ============================================================
+       FEATURES STRIP
+    ============================================================ */
+    .features-strip {
+      background: var(--primary);
+      padding: 36px 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .feature-item {
+      display: flex; align-items: center; gap: 16px;
+      color: #fff;
+      padding: 8px 0;
+    }
+    .feature-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: rgba(255,255,255,.1);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      color: var(--accent);
+      transition: background var(--transition);
+    }
+    .feature-item:hover .feature-icon { background: var(--accent); color: #fff; }
+    .feature-title { font-size: 14px; font-weight: 700; }
+    .feature-desc  { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 2px; }
+
+    /* ============================================================
+       NEWSLETTER
+    ============================================================ */
+    .newsletter {
+      background: linear-gradient(135deg, var(--accent) 0%, #ea580c 100%);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      display: flex; align-items: center; gap: 48px;
+      margin: 0 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter::before {
+      content: '';
+      position: absolute; right: -60px; top: -60px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+    .newsletter-text { flex: 1; color: #fff; position: relative; z-index: 1; }
+    .newsletter-text h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+    .newsletter-text p { color: rgba(255,255,255,.8); font-size: 14px; }
+    .newsletter-form {
+      display: flex; gap: 0;
+      background: #fff;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      flex-shrink: 0;
+      width: 360px;
+      position: relative; z-index: 1;
+    }
+    .newsletter-form input {
+      flex: 1; border: none; outline: none;
+      padding: 14px 18px;
+      font-family: var(--font); font-size: 14px;
+      color: var(--text-main);
+    }
+    .newsletter-form button {
+      background: var(--primary); color: #fff;
+      border: none; padding: 0 24px;
+      font-family: var(--font); font-size: 14px; font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .newsletter-form button:hover { background: #0a1f3e; }
+
+    /* Newsletter error/success */
+    .nl-msg {
+      display: none;
+      font-size: 12px;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .nl-msg.error { color: #fca5a5; display: block; }
+    .nl-msg.success { color: #a7f3d0; display: block; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #070e1a;
+      color: rgba(255,255,255,.7);
+      padding: 60px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 14px; }
+    .footer-brand p { font-size: 13.5px; line-height: 1.7; max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.07);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.6);
+      font-size: 15px;
+      transition: all var(--transition);
+    }
+    .social-btn:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+    .footer-col h4 {
+      color: #fff; font-size: 14px; font-weight: 700;
+      margin-bottom: 16px; letter-spacing: 0.3px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li + li { margin-top: 10px; }
+    .footer-col ul li a {
+      font-size: 13.5px; color: rgba(255,255,255,.55);
+      transition: color var(--transition), padding-left var(--transition);
+      display: inline-block;
+    }
+    .footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0;
+      font-size: 13px;
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+    ============================================================ */
+    #toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 500;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+      z-index: 9999;
+      max-width: 300px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast i { color: var(--accent); font-size: 18px; }
+
+    /* ============================================================
+       THEME TOGGLE BUTTON
+    ============================================================ */
+    #theme-toggle {
+      position: fixed; bottom: 28px; left: 28px;
+      background: var(--primary);
+      color: #fff; border: none;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer;
+      box-shadow: var(--shadow-md);
+      z-index: 9998;
+      transition: background var(--transition), transform var(--transition);
+    }
+    #theme-toggle:hover { background: var(--accent); transform: scale(1.1) rotate(20deg); }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up { animation: fadeInUp 0.6s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-visual { flex: 0 0 300px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .promo-grid { grid-template-columns: 1fr; }
+      .promo-side { flex-direction: row; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-search { display: none; }
+      .nav-hamburger { display: block; }
+      .hero-inner { flex-direction: column; gap: 36px; }
+      .hero-visual { flex: none; width: 100%; max-width: 400px; }
+      .newsletter { flex-direction: column; gap: 24px; padding: 36px 24px; }
+      .newsletter-form { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats { gap: 20px; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .promo-side { flex-direction: column; }
+      .hero { padding: 48px 0; }
+      .section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====================================================
+     NAVBAR
+==================================================== -->
+<nav class="navbar">
+  <div class="nav-logo">Shop<span>Zone</span></div>
+
+  <!-- Search bar in navbar -->
+  <div class="nav-search">
+    <input type="text" id="nav-search-input" placeholder="Search products..." />
+    <button onclick="handleNavSearch()"><i class="fas fa-search"></i></button>
+  </div>
+
+  <div class="nav-links">
+    <a href="index.html"      class="nav-link active">Home</a>
+    <a href="products.html"   class="nav-link">Products</a>
+    <a href="deals.html"      class="nav-link">Deals</a>
+    <a href="blog.html"       class="nav-link">Blog</a>
+    <a href="contact.html"    class="nav-link">Contact</a>
+  </div>
+
+  <div class="nav-icons">
+    <button class="nav-icon-btn" onclick="window.location='search.html'" title="Search">
+      <i class="fas fa-search"></i>
+    </button>
+    <button class="nav-icon-btn" onclick="window.location='cart.html'" title="Cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="nav-badge" id="cart-count">0</span>
+    </button>
+    <button class="nav-icon-btn" onclick="window.location='login.html'" title="Account">
+      <i class="fas fa-user"></i>
+    </button>
+  </div>
+
+  <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <i class="fas fa-bars" id="hamburger-icon"></i>
+  </button>
+</nav>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html"    class="nav-link active">Home</a>
+  <a href="products.html" class="nav-link">Products</a>
+  <a href="deals.html"    class="nav-link">Deals</a>
+  <a href="blog.html"     class="nav-link">Blog</a>
+  <a href="contact.html"  class="nav-link">Contact</a>
+</div>
+
+<!-- ====================================================
+     HERO SECTION
+==================================================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <!-- Text Side -->
+      <div class="hero-text">
+        <div class="hero-badge">
+          <i class="fas fa-bolt"></i> New Arrivals Just Dropped
+        </div>
+        <h1 class="hero-title">
+          Shop Smarter,<br>Live <span>Better</span>
+        </h1>
+        <p class="hero-desc">
+          Discover thousands of products at unbeatable prices.
+          From electronics to fashion — everything you need, delivered fast.
+        </p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn-primary btn-lg">
+            <i class="fas fa-shopping-bag"></i> Shop Now
+          </a>
+          <a href="deals.html" class="btn btn-outline-white btn-lg">
+            <i class="fas fa-tag"></i> View Deals
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-num">50K<span>+</span></div>
+            <div class="hero-stat-label">Products</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num">2M<span>+</span></div>
+            <div class="hero-stat-label">Happy Customers</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num">99<span>%</span></div>
+            <div class="hero-stat-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Cards Side -->
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-icon"><i class="fas fa-laptop"></i></div>
+          <div class="hero-card-name">Laptop Pro X</div>
+          <div class="hero-card-price">From <b>$899</b></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon"><i class="fas fa-mobile-alt"></i></div>
+          <div class="hero-card-name">SmartPhone Z15</div>
+          <div class="hero-card-price">From <b>$499</b></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon"><i class="fas fa-headphones"></i></div>
+          <div class="hero-card-name">AirBuds Pro</div>
+          <div class="hero-card-price">From <b>$79</b></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon"><i class="fas fa-tshirt"></i></div>
+          <div class="hero-card-name">Fashion Picks</div>
+          <div class="hero-card-price">From <b>$19</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     CATEGORY STRIP
+==================================================== -->
+<div class="categories-strip">
+  <div class="container">
+    <div class="cat-list" id="cat-list">
+      <div class="cat-item active" onclick="filterCategory(this, 'all')">
+        <i class="fas fa-th"></i> All
+      </div>
+      <div class="cat-item" onclick="filterCategory(this, 'electronics')">
+        <i class="fas fa-laptop"></i> Electronics
+      </div>
+      <div class="cat-item" onclick="filterCategory(this, 'phones')">
+        <i class="fas fa-mobile-alt"></i> Phones
+      </div>
+      <div class="cat-item" onclick="filterCategory(this, 'fashion')">
+        <i class="fas fa-tshirt"></i> Fashion
+      </div>
+      <div class="cat-item" onclick="filterCategory(this, 'home')">
+        <i class="fas fa-couch"></i> Home
+      </div>
+      <div class="cat-item" onclick="filterCategory(this, 'sports')">
+        <i class="fas fa-dumbbell"></i> Sports
+      </div>
+      <div class="cat-item" onclick="filterCategory(this, 'books')">
+        <i class="fas fa-book"></i> Books
+      </div>
+      <div class="cat-item" onclick="filterCategory(this, 'beauty')">
+        <i class="fas fa-spa"></i> Beauty
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     PROMO BANNERS
+==================================================== -->
+<section class="section" style="padding-bottom: 0;">
+  <div class="container">
+    <div class="promo-grid fade-in-up">
+      <!-- Big banner -->
+      <div class="promo-card big">
+        <div class="promo-deco"></div>
+        <div class="promo-deco2"></div>
+        <div class="promo-content">
+          <div class="promo-label">Limited Time Offer</div>
+          <div class="promo-discount">UP TO 50% OFF</div>
+          <h2 class="promo-title">Electronics<br>Mega Sale</h2>
+          <p class="promo-desc">Shop the latest laptops, phones & accessories at record-low prices. Offer ends Sunday.</p>
+          <a href="deals.html" class="btn btn-primary">
+            <i class="fas fa-bolt"></i> Grab the Deal
+          </a>
+        </div>
+      </div>
+
+      <!-- Side banners -->
+      <div class="promo-side">
+        <div class="promo-card small-1">
+          <div class="promo-deco"></div>
+          <div class="promo-content">
+            <div class="promo-label">New Arrivals</div>
+            <h2 class="promo-title" style="font-size:1.2rem;">Summer Fashion<br>Collection</h2>
+            <a href="products.html" class="btn btn-outline-white btn-sm" style="margin-top:10px;">
+              Shop Fashion <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+        <div class="promo-card small-2">
+          <div class="promo-deco"></div>
+          <div class="promo-content">
+            <div class="promo-label">Flash Sale</div>
+            <h2 class="promo-title" style="font-size:1.2rem;">Home &amp;<br>Living Deals</h2>
+            <a href="deals.html" class="btn btn-outline-white btn-sm" style="margin-top:10px;">
+              View Offers <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     FEATURED PRODUCTS
+==================================================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Featured <span>Products</span></h2>
+        <p class="section-sub">Hand-picked deals you'll love</p>
+      </div>
+      <a href="products.html" class="section-link">
+        View All <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="card-grid" id="products-grid">
+
+      <!-- Card 1 -->
+      <div class="product-card fade-in-up delay-1" data-category="electronics">
+        <span class="card-badge">-30%</span>
+        <button class="card-wish" onclick="toggleWish(this)" title="Wishlist"><i class="far fa-heart"></i></button>
+        <figure style="margin:0;">
+          <div class="card-img">
+            <a href="products.html" class="card-img-link" title="Laptop Pro 15 Ultra Slim">
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=180&fit=crop&auto=format"
+                   alt="Laptop Pro 15 Ultra Slim — Intel Core i7, 16GB RAM"
+                   onerror="this.parentElement.innerHTML='<i class=\'fas fa-laptop\' style=\'font-size:52px;color:var(--primary-light);margin:auto;\'></i>'"/>
+            </a>
+          </div>
+          <figcaption class="card-caption">Laptop Pro 15" · Intel i7 · 16GB RAM</figcaption>
+        </figure>
+        <div class="card-body">
+          <div class="card-cat">Electronics</div>
+          <div class="card-title">Laptop Pro 15" Ultra Slim</div>
+          <div class="card-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span>(128 reviews)</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <span class="card-price-old">$1,200</span>
+              <span class="card-price">$840</span>
+            </div>
+            <button class="card-add" onclick="addToCart(this, 'Laptop Pro 15&quot;')" title="Add to cart">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="product-card fade-in-up delay-2" data-category="phones">
+        <span class="card-badge new">New</span>
+        <button class="card-wish" onclick="toggleWish(this)" title="Wishlist"><i class="far fa-heart"></i></button>
+        <figure style="margin:0;">
+          <div class="card-img">
+            <a href="products.html" class="card-img-link" title="SmartPhone Z15 Pro Max">
+              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=180&fit=crop&auto=format"
+                   alt="SmartPhone Z15 Pro Max — 6.7 AMOLED 200MP Camera"
+                   onerror="this.parentElement.innerHTML='<i class=\'fas fa-mobile-alt\' style=\'font-size:52px;color:var(--primary-light);margin:auto;\'></i>'"/>
+            </a>
+          </div>
+          <figcaption class="card-caption">SmartPhone Z15 · 6.7" AMOLED · 200MP</figcaption>
+        </figure>
+        <div class="card-body">
+          <div class="card-cat">Phones</div>
+          <div class="card-title">SmartPhone Z15 Pro Max</div>
+          <div class="card-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>(256 reviews)</span>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">$699</span>
+            <button class="card-add" onclick="addToCart(this, 'SmartPhone Z15')" title="Add to cart">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="product-card fade-in-up delay-3" data-category="electronics">
+        <span class="card-badge">-20%</span>
+        <button class="card-wish" onclick="toggleWish(this)" title="Wishlist"><i class="far fa-heart"></i></button>
+        <figure style="margin:0;">
+          <div class="card-img">
+            <a href="products.html" class="card-img-link" title="Wireless ANC Headphones">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=180&fit=crop&auto=format"
+                   alt="Wireless ANC Headphones — Active Noise Cancellation"
+                   onerror="this.parentElement.innerHTML='<i class=\'fas fa-headphones\' style=\'font-size:52px;color:var(--primary-light);margin:auto;\'></i>'"/>
+            </a>
+          </div>
+          <figcaption class="card-caption">Wireless ANC · 30hr Battery · Hi-Fi Sound</figcaption>
+        </figure>
+        <div class="card-body">
+          <div class="card-cat">Electronics</div>
+          <div class="card-title">Wireless ANC Headphones</div>
+          <div class="card-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span>(87 reviews)</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <span class="card-price-old">$120</span>
+              <span class="card-price">$96</span>
+            </div>
+            <button class="card-add" onclick="addToCart(this, 'Wireless Headphones')" title="Add to cart">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="product-card fade-in-up delay-4" data-category="fashion">
+        <button class="card-wish" onclick="toggleWish(this)" title="Wishlist"><i class="far fa-heart"></i></button>
+        <figure style="margin:0;">
+          <div class="card-img">
+            <a href="products.html" class="card-img-link" title="Premium Cotton Hoodie">
+              <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=400&h=180&fit=crop&auto=format"
+                   alt="Premium Cotton Hoodie — Comfortable Everyday Wear"
+                   onerror="this.parentElement.innerHTML='<i class=\'fas fa-tshirt\' style=\'font-size:52px;color:var(--primary-light);margin:auto;\'></i>'"/>
+            </a>
+          </div>
+          <figcaption class="card-caption">100% Cotton · Unisex · Multiple Colors</figcaption>
+        </figure>
+        <div class="card-body">
+          <div class="card-cat">Fashion</div>
+          <div class="card-title">Premium Cotton Hoodie</div>
+          <div class="card-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>(43 reviews)</span>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">$49</span>
+            <button class="card-add" onclick="addToCart(this, 'Premium Hoodie')" title="Add to cart">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="product-card fade-in-up delay-1" data-category="home">
+        <span class="card-badge">-15%</span>
+        <button class="card-wish" onclick="toggleWish(this)" title="Wishlist"><i class="far fa-heart"></i></button>
+        <figure style="margin:0;">
+          <div class="card-img">
+            <a href="products.html" class="card-img-link" title="Ergonomic Office Chair">
+              <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=400&h=180&fit=crop&auto=format"
+                   alt="Ergonomic Office Chair — Lumbar Support Work Chair"
+                   onerror="this.parentElement.innerHTML='<i class=\'fas fa-couch\' style=\'font-size:52px;color:var(--primary-light);margin:auto;\'></i>'"/>
+            </a>
+          </div>
+          <figcaption class="card-caption">Ergonomic · Lumbar Support · Adjustable Height</figcaption>
+        </figure>
+        <div class="card-body">
+          <div class="card-cat">Home</div>
+          <div class="card-title">Ergonomic Office Chair</div>
+          <div class="card-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+            <span>(31 reviews)</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <span class="card-price-old">$350</span>
+              <span class="card-price">$298</span>
+            </div>
+            <button class="card-add" onclick="addToCart(this, 'Office Chair')" title="Add to cart">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="product-card fade-in-up delay-2" data-category="sports">
+        <span class="card-badge new">New</span>
+        <button class="card-wish" onclick="toggleWish(this)" title="Wishlist"><i class="far fa-heart"></i></button>
+        <figure style="margin:0;">
+          <div class="card-img">
+            <a href="products.html" class="card-img-link" title="Smart Fitness Watch V3">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=180&fit=crop&auto=format"
+                   alt="Smart Fitness Watch V3 — Health and Fitness Tracker"
+                   onerror="this.parentElement.innerHTML='<i class=\'fas fa-dumbbell\' style=\'font-size:52px;color:var(--primary-light);margin:auto;\'></i>'"/>
+            </a>
+          </div>
+          <figcaption class="card-caption">Fitness Watch · Heart Rate · GPS · 7-Day Battery</figcaption>
+        </figure>
+        <div class="card-body">
+          <div class="card-cat">Sports</div>
+          <div class="card-title">Smart Fitness Watch V3</div>
+          <div class="card-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>(194 reviews)</span>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">$129</span>
+            <button class="card-add" onclick="addToCart(this, 'Smart Watch V3')" title="Add to cart">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="product-card fade-in-up delay-3" data-category="books">
+        <button class="card-wish" onclick="toggleWish(this)" title="Wishlist"><i class="far fa-heart"></i></button>
+        <figure style="margin:0;">
+          <div class="card-img">
+            <a href="products.html" class="card-img-link" title="Clean Code Book">
+              <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=180&fit=crop&auto=format"
+                   alt="Clean Code by Robert C Martin — Programming Best Practices"
+                   onerror="this.parentElement.innerHTML='<i class=\'fas fa-book\' style=\'font-size:52px;color:var(--primary-light);margin:auto;\'></i>'"/>
+            </a>
+          </div>
+          <figcaption class="card-caption">Clean Code · Robert C. Martin · Paperback</figcaption>
+        </figure>
+        <div class="card-body">
+          <div class="card-cat">Books</div>
+          <div class="card-title">Clean Code – Robert C. Martin</div>
+          <div class="card-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span>(512 reviews)</span>
+          </div>
+          <div class="card-footer">
+            <span class="card-price">$24</span>
+            <button class="card-add" onclick="addToCart(this, 'Clean Code Book')" title="Add to cart">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="product-card fade-in-up delay-4" data-category="beauty">
+        <span class="card-badge">-25%</span>
+        <button class="card-wish" onclick="toggleWish(this)" title="Wishlist"><i class="far fa-heart"></i></button>
+        <figure style="margin:0;">
+          <div class="card-img">
+            <a href="products.html" class="card-img-link" title="Vitamin C Serum Premium">
+              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=180&fit=crop&auto=format"
+                   alt="Vitamin C Serum Premium — Anti-Aging Brightening Skincare"
+                   onerror="this.parentElement.innerHTML='<i class=\'fas fa-spa\' style=\'font-size:52px;color:var(--primary-light);margin:auto;\'></i>'"/>
+            </a>
+          </div>
+          <figcaption class="card-caption">Vitamin C · Anti-Aging · 30ml · All Skin Types</figcaption>
+        </figure>
+        <div class="card-body">
+          <div class="card-cat">Beauty</div>
+          <div class="card-title">Vitamin C Serum Premium</div>
+          <div class="card-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span>(78 reviews)</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <span class="card-price-old">$60</span>
+              <span class="card-price">$45</span>
+            </div>
+            <button class="card-add" onclick="addToCart(this, 'Vitamin C Serum')" title="Add to cart">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /card-grid -->
+  </div>
+</section>
+
+<!-- ====================================================
+     FEATURES STRIP
+==================================================== -->
+<div class="features-strip">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+        <div>
+          <div class="feature-title">Free Shipping</div>
+          <div class="feature-desc">On all orders over $50</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-undo-alt"></i></div>
+        <div>
+          <div class="feature-title">Easy Returns</div>
+          <div class="feature-desc">30-day hassle-free returns</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-lock"></i></div>
+        <div>
+          <div class="feature-title">Secure Payment</div>
+          <div class="feature-desc">100% protected transactions</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <div>
+          <div class="feature-title">24/7 Support</div>
+          <div class="feature-desc">We're here whenever you need</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     NEWSLETTER
+==================================================== -->
+<section class="section">
+  <div class="container">
+    <div class="newsletter fade-in-up">
+      <div class="newsletter-text">
+        <h2>Get Exclusive Deals &amp; Offers</h2>
+        <p>Subscribe to our newsletter and be the first to know about sales, new arrivals &amp; special promotions.</p>
+      </div>
+      <div>
+        <div class="newsletter-form">
+          <input type="email" id="nl-email" placeholder="Enter your email address..." />
+          <button onclick="subscribeNewsletter()">Subscribe</button>
+        </div>
+        <!-- JS Validation Messages -->
+        <div class="nl-msg" id="nl-msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     FOOTER
+==================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="nav-logo">Shop<span>Zone</span></div>
+        <p>Your one-stop destination for the best products at the best prices. Quality, convenience, and savings — all in one place.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <!-- Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul></ul>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="deals.html">Deals &amp; Offers</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="#">Order History</a></li>
+          <li><a href="#">Wishlist</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="contact.html">Feedback</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 ShopZone. All rights reserved. | COM209 Project – Helwan National University</p>
+      <p>Made with <i class="fas fa-heart" style="color:var(--accent);"></i> by the team</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ====================================================
+     TOAST NOTIFICATION
+==================================================== -->
+<div id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Added to cart!</span>
+</div>
+
+<!-- ====================================================
+     DARK MODE TOGGLE
+==================================================== -->
+<button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+  <i class="fas fa-moon" id="theme-icon"></i>
+</button>
+
+<!-- ====================================================
+     JAVASCRIPT
+==================================================== -->
+<script>
+  /* ─── Cart Counter (stored in localStorage for demo) ─── */
+  let cartCount = parseInt(localStorage.getItem('cartCount') || '0');
+  updateCartBadge();
+
+  function updateCartBadge() {
+    document.getElementById('cart-count').textContent = cartCount;
+  }
+
+  /* ─── Add to Cart ─── */
+  function addToCart(btn, productName) {
+    cartCount++;
+    localStorage.setItem('cartCount', cartCount);
+    updateCartBadge();
+
+    /* Animate the button */
+    btn.innerHTML = '<i class="fas fa-check"></i>';
+    btn.style.background = '#10b981';
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fas fa-plus"></i>';
+      btn.style.background = '';
+    }, 1200);
+
+    showToast('"' + productName + '" added to cart!');
+  }
+
+  /* ─── Toggle Wishlist Heart ─── */
+  function toggleWish(btn) {
+    btn.classList.toggle('active');
+    const icon = btn.querySelector('i');
+    if (btn.classList.contains('active')) {
+      icon.className = 'fas fa-heart';
+      showToast('Added to Wishlist ♥');
+    } else {
+      icon.className = 'far fa-heart';
+    }
+  }
+
+  /* ─── Toast Notification ─── */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  /* ─── Category Filter ─── */
+  function filterCategory(el, cat) {
+    /* Update active tab */
+    document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+
+    /* Show/hide cards */
+    document.querySelectorAll('#products-grid .product-card').forEach(card => {
+      const match = cat === 'all' || card.dataset.category === cat;
+      card.style.display = match ? '' : 'none';
+    });
+  }
+
+  /* ─── Mobile Nav ─── */
+  function toggleMobileNav() {
+    const nav  = document.getElementById('mobile-nav');
+    const icon = document.getElementById('hamburger-icon');
+    nav.classList.toggle('open');
+    icon.className = nav.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+  }
+
+  /* ─── Navbar Search ─── */
+  function handleNavSearch() {
+    const q = document.getElementById('nav-search-input').value.trim();
+    if (q) {
+      window.location.href = 'search.html?q=' + encodeURIComponent(q);
+    }
+  }
+  document.getElementById('nav-search-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleNavSearch();
+  });
+
+  /* ─── Newsletter Validation (Custom JS, no HTML5 built-in) ─── */
+  function subscribeNewsletter() {
+    const input = document.getElementById('nl-email');
+    const msg   = document.getElementById('nl-msg');
+    const email = input.value.trim();
+
+    /* Reset */
+    msg.className = 'nl-msg';
+    msg.textContent = '';
+
+    /* Custom validation — no browser built-in */
+    if (!email) {
+      msg.textContent = '⚠ Please enter your email address.';
+      msg.classList.add('error');
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      msg.textContent = '⚠ Please enter a valid email (e.g. name@example.com).';
+      msg.classList.add('error');
+      return;
+    }
+
+    /* Success */
+    msg.textContent = '✓ You're subscribed! Check your inbox for a welcome gift.';
+    msg.classList.add('success');
+    input.value = '';
+    showToast('Subscribed successfully!');
+  }
+
+  /* ─── Dark / Light Theme Toggle ─── */
+  function toggleTheme() {
+    document.body.classList.toggle('dark-theme');
+    const icon  = document.getElementById('theme-icon');
+    const isDark = document.body.classList.contains('dark-theme');
+    icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }
+
+  /* Apply saved theme on load */
+  (function () {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-theme');
+      document.getElementById('theme-icon').className = 'fas fa-sun';
+    }
+  })();
+</script>
+
+</body>
+</html>

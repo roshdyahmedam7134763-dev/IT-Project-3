@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Wishlist – ShopZone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{
+      --primary:#0d2b55; --primary-light:#1a4480;
+      --accent:#f97316;  --accent-hover:#ea6a05;
+      --bg:#f1f3f6;      --bg-card:#ffffff;
+      --text-main:#1a1a2e; --text-muted:#6b7280;
+      --border:#e2e8f0;  --success:#10b981; --error:#ef4444;
+      --shadow-sm:0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:0 6px 20px rgba(0,0,0,.12);
+      --shadow-lg:0 16px 48px rgba(0,0,0,.18);
+      --radius-sm:6px; --radius-md:12px; --radius-lg:20px;
+      --font:'Poppins',sans-serif; --nav-h:64px; --transition:.25s ease;
+    }
+    body.dark-theme{--bg:#111827;--bg-card:#1f2937;--text-main:#f9fafb;--text-muted:#9ca3af;--border:#374151;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font);background:var(--bg);color:var(--text-main);font-size:15px;line-height:1.6;transition:background var(--transition),color var(--transition);}
+    a{text-decoration:none;color:inherit;}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+    /* NAVBAR */
+    .navbar{background:var(--primary);height:var(--nav-h);display:flex;align-items:center;padding:0 24px;box-shadow:0 2px 16px rgba(0,0,0,.25);position:sticky;top:0;z-index:1000;gap:16px;}
+    .nav-logo{font-size:1.5rem;font-weight:900;color:#fff;letter-spacing:-1px;margin-right:auto;}
+    .nav-logo span{color:var(--accent);}
+    .nav-links{display:flex;gap:2px;}
+    .nav-link{color:rgba(255,255,255,.75);font-size:13.5px;font-weight:500;padding:8px 12px;border-radius:var(--radius-sm);transition:all var(--transition);white-space:nowrap;}
+    .nav-link:hover{background:rgba(255,255,255,.1);color:#fff;}
+    .nav-link.active{color:var(--accent);background:rgba(249,115,22,.12);}
+    .nav-icons{display:flex;gap:4px;}
+    .nav-icon-btn{background:rgba(255,255,255,.08);border:none;color:#fff;width:38px;height:38px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:background var(--transition);position:relative;}
+    .nav-icon-btn:hover{background:rgba(255,255,255,.2);}
+    .nav-badge{position:absolute;top:4px;right:4px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+    .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:20px;cursor:pointer;}
+    .mobile-nav{display:none;flex-direction:column;background:var(--primary);padding:12px 16px 20px;gap:4px;}
+    .mobile-nav.open{display:flex;}
+    .mobile-nav .nav-link{display:block;padding:10px 14px;}
+
+    /* PAGE HEADER */
+    .page-header{background:linear-gradient(135deg,#0d2b55 0%,#1a4480 100%);padding:48px 0;color:#fff;position:relative;overflow:hidden;}
+    .page-header::before{content:'';position:absolute;right:-80px;top:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(249,115,22,.15) 0%,transparent 70%);}
+    .page-header::after{content:'';position:absolute;left:-60px;bottom:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,255,255,.04) 0%,transparent 70%);}
+    .page-header-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+    .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.6);margin-bottom:10px;}
+    .breadcrumb a{color:rgba(255,255,255,.6);}
+    .breadcrumb a:hover{color:#fff;}
+    .breadcrumb i{font-size:10px;}
+    .page-header h1{font-size:1.9rem;font-weight:800;letter-spacing:-.5px;}
+    .page-header p{color:rgba(255,255,255,.7);font-size:14px;margin-top:4px;}
+    .header-actions{display:flex;gap:10px;flex-wrap:wrap;}
+    .btn-hdr{padding:9px 20px;border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;border:none;display:flex;align-items:center;gap:7px;transition:all var(--transition);}
+    .btn-hdr.primary{background:var(--accent);color:#fff;}
+    .btn-hdr.primary:hover{background:var(--accent-hover);transform:translateY(-1px);}
+    .btn-hdr.outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);}
+    .btn-hdr.outline:hover{background:rgba(255,255,255,.1);border-color:#fff;}
+
+    /* STATS STRIP */
+    .stats-strip{background:var(--bg-card);border-bottom:1px solid var(--border);padding:0;}
+    .stats-inner{display:flex;align-items:center;gap:0;}
+    .stat-item{display:flex;align-items:center;gap:12px;padding:18px 28px;border-right:1px solid var(--border);flex:1;}
+    .stat-item:last-child{border-right:none;}
+    .stat-icon{width:42px;height:42px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+    .stat-icon.red{background:rgba(239,68,68,.1);color:#ef4444;}
+    .stat-icon.orange{background:rgba(249,115,22,.1);color:var(--accent);}
+    .stat-icon.green{background:rgba(16,185,129,.1);color:var(--success);}
+    .stat-icon.blue{background:rgba(13,43,85,.1);color:var(--primary);}
+    .stat-num{font-size:1.3rem;font-weight:800;color:var(--text-main);line-height:1;}
+    .stat-lbl{font-size:12px;color:var(--text-muted);margin-top:2px;}
+
+    /* TOOLBAR */
+    .toolbar{display:flex;align-items:center;justify-content:space-between;padding:24px 0 16px;flex-wrap:wrap;gap:12px;}
+    .toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+    .view-tabs{display:flex;background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;}
+    .view-tab{padding:7px 14px;border:none;background:none;font-family:var(--font);font-size:13px;font-weight:500;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all var(--transition);}
+    .view-tab.active{background:var(--primary);color:#fff;}
+    .view-tab+.view-tab{border-left:1.5px solid var(--border);}
+    .filter-select{padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;color:var(--text-main);background:var(--bg-card);outline:none;cursor:pointer;transition:border-color var(--transition);}
+    .filter-select:focus{border-color:var(--primary);}
+    .toolbar-right{display:flex;align-items:center;gap:10px;}
+    .count-label{font-size:13.5px;color:var(--text-muted);}
+    .count-label b{color:var(--text-main);}
+    .btn-clear-all{padding:7px 16px;background:transparent;color:var(--error);border:1.5px solid var(--error);border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all var(--transition);}
+    .btn-clear-all:hover{background:var(--error);color:#fff;}
+
+    /* GRID VIEW */
+    .wishlist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;padding-bottom:80px;}
+
+    .wish-card{background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;position:relative;transition:transform var(--transition),box-shadow var(--transition);}
+    .wish-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+    .wish-card.removing{opacity:0;transform:scale(.85);transition:all .3s ease;}
+
+    .wc-badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;z-index:1;}
+    .wc-badge.sale{background:var(--accent);color:#fff;}
+    .wc-badge.new{background:var(--success);color:#fff;}
+    .wc-badge.out{background:#6b7280;color:#fff;}
+
+    .wc-remove{position:absolute;top:10px;right:10px;background:#fff;border:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);font-size:14px;box-shadow:var(--shadow-sm);transition:all var(--transition);z-index:1;}
+    .wc-remove:hover{background:#fef2f2;color:var(--error);transform:scale(1.1);}
+
+    .wc-img{width:100%;height:170px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--primary-light);font-size:52px;transition:transform .4s ease;overflow:hidden;}
+    .wish-card:hover .wc-img{transform:scale(1.06);}
+
+    .wc-body{padding:14px 16px 16px;}
+    .wc-cat{font-size:11px;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px;}
+    .wc-name{font-size:14px;font-weight:700;color:var(--text-main);margin:4px 0 5px;line-height:1.4;}
+    .wc-stars{color:#f59e0b;font-size:11px;display:flex;align-items:center;gap:2px;margin-bottom:8px;}
+    .wc-stars span{color:var(--text-muted);font-size:11px;margin-left:2px;}
+    .wc-price-row{display:flex;align-items:baseline;gap:7px;margin-bottom:10px;}
+    .wc-price{font-size:1.05rem;font-weight:800;color:var(--primary);}
+    .dark-theme .wc-price{color:#60a5fa;}
+    .wc-old{font-size:12px;color:var(--text-muted);text-decoration:line-through;}
+    .wc-save{font-size:11px;font-weight:700;color:var(--success);}
+
+    /* Stock indicator */
+    .wc-stock{display:flex;align-items:center;gap:5px;font-size:12px;margin-bottom:10px;}
+    .stock-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+    .stock-dot.in{background:var(--success);}
+    .stock-dot.low{background:var(--accent);}
+    .stock-dot.out{background:#6b7280;}
+
+    .wc-footer{display:flex;gap:8px;}
+    .btn-wc-cart{flex:1;padding:9px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all var(--transition);}
+    .btn-wc-cart:hover{background:var(--accent-hover);transform:translateY(-1px);}
+    .btn-wc-cart:disabled{background:#ccc;cursor:not-allowed;transform:none;}
+    .btn-wc-share{width:36px;height:36px;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-muted);border-radius:var(--radius-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all var(--transition);}
+    .btn-wc-share:hover{border-color:var(--primary);color:var(--primary);}
+
+    /* LIST VIEW */
+    .wishlist-list{display:flex;flex-direction:column;gap:14px;padding-bottom:80px;}
+    .wish-list-item{background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-sm);display:flex;overflow:hidden;transition:transform var(--transition),box-shadow var(--transition);position:relative;}
+    .wish-list-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+    .wish-list-item.removing{opacity:0;transform:translateX(-20px);transition:all .3s ease;}
+    .wli-img{width:130px;min-width:130px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--primary-light);font-size:44px;flex-shrink:0;}
+    .wli-body{flex:1;padding:16px 20px;display:flex;align-items:center;gap:16px;}
+    .wli-info{flex:1;}
+    .wli-cat{font-size:11px;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px;}
+    .wli-name{font-size:15px;font-weight:700;color:var(--text-main);margin:3px 0 5px;}
+    .wli-stars{color:#f59e0b;font-size:12px;display:flex;align-items:center;gap:3px;margin-bottom:6px;}
+    .wli-stars span{color:var(--text-muted);font-size:12px;}
+    .wli-stock{display:flex;align-items:center;gap:5px;font-size:12px;}
+    .wli-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;}
+    .wli-price{font-size:1.2rem;font-weight:800;color:var(--primary);}
+    .dark-theme .wli-price{color:#60a5fa;}
+    .wli-old{font-size:12px;color:var(--text-muted);text-decoration:line-through;text-align:right;}
+    .wli-save{font-size:11px;font-weight:700;color:var(--success);}
+    .wli-actions{display:flex;gap:8px;}
+    .btn-wli{padding:8px 18px;border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;border:none;display:flex;align-items:center;gap:6px;transition:all var(--transition);}
+    .btn-wli.cart{background:var(--accent);color:#fff;}
+    .btn-wli.cart:hover{background:var(--accent-hover);}
+    .btn-wli.remove{background:transparent;color:var(--error);border:1.5px solid var(--error);}
+    .btn-wli.remove:hover{background:var(--error);color:#fff;}
+
+    /* EMPTY STATE */
+    .empty-wishlist{display:none;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px;text-align:center;}
+    .empty-wishlist.show{display:flex;}
+    .empty-heart{font-size:80px;color:var(--border);margin-bottom:24px;animation:pulse 2s ease infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+    .empty-wishlist h3{font-size:1.4rem;font-weight:800;color:var(--text-main);}
+    .empty-wishlist p{font-size:14px;color:var(--text-muted);margin-top:8px;max-width:340px;}
+    .btn-browse{margin-top:24px;padding:12px 32px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;transition:all var(--transition);}
+    .btn-browse:hover{background:var(--accent-hover);transform:translateY(-2px);}
+
+    /* SHARE MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;align-items:center;justify-content:center;padding:20px;}
+    .modal-overlay.show{display:flex;}
+    .modal-box{background:var(--bg-card);border-radius:var(--radius-lg);width:100%;max-width:420px;box-shadow:var(--shadow-lg);overflow:hidden;animation:popUp .4s cubic-bezier(.34,1.56,.64,1) both;}
+    @keyframes popUp{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+    .modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+    .modal-header h3{font-size:1rem;font-weight:800;}
+    .modal-close{background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;transition:color var(--transition);}
+    .modal-close:hover{color:var(--error);}
+    .modal-body{padding:22px 24px 28px;}
+    .share-link-wrap{display:flex;gap:8px;margin-bottom:18px;}
+    .share-link-input{flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;color:var(--text-muted);background:var(--bg);outline:none;}
+    .btn-copy-link{padding:10px 16px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all var(--transition);}
+    .btn-copy-link:hover{background:var(--primary-light);}
+    .share-socials{display:flex;gap:10px;}
+    .share-social-btn{flex:1;padding:10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all var(--transition);}
+    .share-social-btn:hover{border-color:var(--primary);background:var(--bg);}
+    .share-social-btn .fab{font-size:16px;}
+    .fa-facebook-f{color:#1877f2;}
+    .fa-twitter{color:#000;}
+    .fa-whatsapp{color:#25d366;}
+
+    /* TOAST + THEME */
+    #toast{position:fixed;bottom:28px;right:28px;background:var(--primary);color:#fff;padding:14px 20px;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);z-index:9999;max-width:300px;}
+    #toast.show{transform:translateY(0);opacity:1;}
+    #toast i{color:var(--accent);font-size:18px;}
+    #theme-toggle{position:fixed;bottom:28px;left:28px;background:var(--primary);color:#fff;border:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;box-shadow:var(--shadow-md);z-index:9998;transition:background var(--transition),transform var(--transition);}
+    #theme-toggle:hover{background:var(--accent);transform:scale(1.1) rotate(20deg);}
+
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    .fade-up{animation:fadeInUp .4s ease both;}
+    .d1{animation-delay:.05s;} .d2{animation-delay:.1s;} .d3{animation-delay:.15s;}
+    .d4{animation-delay:.2s;} .d5{animation-delay:.25s;} .d6{animation-delay:.3s;}
+
+    @media(max-width:768px){
+      .nav-links{display:none;}.nav-hamburger{display:block;}
+      .stats-inner{flex-wrap:wrap;}.stat-item{min-width:50%;border-right:none;border-bottom:1px solid var(--border);}
+      .wishlist-grid{grid-template-columns:repeat(2,1fr);}
+      .wli-img{width:90px;min-width:90px;}
+    }
+    @media(max-width:480px){.wishlist-grid{grid-template-columns:repeat(2,1fr);gap:10px;}.wli-body{flex-direction:column;gap:10px;}.wli-right{align-items:flex-start;}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Shop<span>Zone</span></a>
+  <div class="nav-links">
+    <a href="index.html"    class="nav-link">Home</a>
+    <a href="products.html" class="nav-link">Products</a>
+    <a href="deals.html"    class="nav-link">Deals</a>
+    <a href="blog.html"     class="nav-link">Blog</a>
+    <a href="contact.html"  class="nav-link">Contact</a>
+  </div>
+  <div class="nav-icons">
+    <button class="nav-icon-btn" onclick="window.location='search.html'"><i class="fas fa-search"></i></button>
+    <button class="nav-icon-btn" onclick="window.location='cart.html'">
+      <i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cart-count">0</span>
+    </button>
+    <button class="nav-icon-btn" onclick="window.location='login.html'"><i class="fas fa-user"></i></button>
+  </div>
+  <button class="nav-hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars" id="hamburger-icon"></i></button>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="products.html" class="nav-link">Products</a>
+  <a href="deals.html" class="nav-link">Deals</a>
+  <a href="blog.html" class="nav-link">Blog</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <div>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a><i class="fas fa-chevron-right"></i>
+          <a href="login.html">Account</a><i class="fas fa-chevron-right"></i>
+          <span>Wishlist</span>
+        </div>
+        <h1><i class="fas fa-heart" style="color:var(--accent);margin-right:10px;"></i>My Wishlist</h1>
+        <p>Items you've saved — move them to cart whenever you're ready.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-hdr outline" onclick="openShareModal()"><i class="fas fa-share-alt"></i> Share Wishlist</button>
+        <button class="btn-hdr primary" onclick="addAllToCart()"><i class="fas fa-cart-plus"></i> Add All to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-icon red"><i class="fas fa-heart"></i></div>
+        <div><div class="stat-num" id="stat-total">6</div><div class="stat-lbl">Saved Items</div></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon orange"><i class="fas fa-tag"></i></div>
+        <div><div class="stat-num" id="stat-sale">3</div><div class="stat-lbl">On Sale</div></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon green"><i class="fas fa-dollar-sign"></i></div>
+        <div><div class="stat-num" id="stat-savings">$430</div><div class="stat-lbl">Potential Savings</div></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon blue"><i class="fas fa-exclamation-circle"></i></div>
+        <div><div class="stat-num" id="stat-low">2</div><div class="stat-lbl">Low Stock</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="view-tabs">
+        <button class="view-tab active" id="tab-grid" onclick="switchView('grid')"><i class="fas fa-th"></i> Grid</button>
+        <button class="view-tab" id="tab-list" onclick="switchView('list')"><i class="fas fa-list"></i> List</button>
+      </div>
+      <select class="filter-select" onchange="filterWishlist(this.value)">
+        <option value="all">All Items</option>
+        <option value="on-sale">On Sale</option>
+        <option value="in-stock">In Stock</option>
+        <option value="low-stock">Low Stock</option>
+      </select>
+      <select class="filter-select" onchange="sortWishlist(this.value)">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="toolbar-right">
+      <span class="count-label">Showing <b id="showing-count">6</b> items</span>
+      <button class="btn-clear-all" onclick="clearAllWishlist()"><i class="fas fa-trash-alt"></i> Clear All</button>
+    </div>
+  </div>
+
+  <!-- GRID VIEW -->
+  <div class="wishlist-grid" id="grid-view">
+
+    <div class="wish-card fade-up d1" data-id="1" data-price="840" data-status="low-stock" data-sale="true">
+      <span class="wc-badge sale">-30%</span>
+      <button class="wc-remove" onclick="removeItem(this,'1')" title="Remove"><i class="fas fa-times"></i></button>
+      <div class="wc-img"><i class="fas fa-laptop"></i></div>
+      <div class="wc-body">
+        <div class="wc-cat">Electronics</div>
+        <div class="wc-name">Laptop Pro 15" Ultra Slim</div>
+        <div class="wc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(128)</span></div>
+        <div class="wc-price-row"><span class="wc-price">$840</span><span class="wc-old">$1,200</span><span class="wc-save">Save $360</span></div>
+        <div class="wc-stock"><span class="stock-dot low"></span><span style="color:var(--accent);font-size:12px;font-weight:600;">Only 5 left!</span></div>
+        <div class="wc-footer">
+          <button class="btn-wc-cart" onclick="moveToCart(this,'Laptop Pro')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+          <button class="btn-wc-share" onclick="openShareModal()" title="Share"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-card fade-up d2" data-id="2" data-price="699" data-status="in-stock" data-sale="false">
+      <span class="wc-badge new">New</span>
+      <button class="wc-remove" onclick="removeItem(this,'2')" title="Remove"><i class="fas fa-times"></i></button>
+      <div class="wc-img"><i class="fas fa-mobile-alt"></i></div>
+      <div class="wc-body">
+        <div class="wc-cat">Phones</div>
+        <div class="wc-name">SmartPhone Z15 Pro Max</div>
+        <div class="wc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(256)</span></div>
+        <div class="wc-price-row"><span class="wc-price">$699</span></div>
+        <div class="wc-stock"><span class="stock-dot in"></span><span style="color:var(--success);font-size:12px;font-weight:600;">In Stock</span></div>
+        <div class="wc-footer">
+          <button class="btn-wc-cart" onclick="moveToCart(this,'SmartPhone Z15')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+          <button class="btn-wc-share" onclick="openShareModal()" title="Share"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-card fade-up d3" data-id="3" data-price="96" data-status="in-stock" data-sale="true">
+      <span class="wc-badge sale">-20%</span>
+      <button class="wc-remove" onclick="removeItem(this,'3')" title="Remove"><i class="fas fa-times"></i></button>
+      <div class="wc-img"><i class="fas fa-headphones"></i></div>
+      <div class="wc-body">
+        <div class="wc-cat">Electronics</div>
+        <div class="wc-name">Wireless ANC Headphones</div>
+        <div class="wc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(87)</span></div>
+        <div class="wc-price-row"><span class="wc-price">$96</span><span class="wc-old">$120</span><span class="wc-save">Save $24</span></div>
+        <div class="wc-stock"><span class="stock-dot in"></span><span style="color:var(--success);font-size:12px;font-weight:600;">In Stock</span></div>
+        <div class="wc-footer">
+          <button class="btn-wc-cart" onclick="moveToCart(this,'Headphones')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+          <button class="btn-wc-share" onclick="openShareModal()" title="Share"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-card fade-up d4" data-id="4" data-price="49" data-status="in-stock" data-sale="false">
+      <button class="wc-remove" onclick="removeItem(this,'4')" title="Remove"><i class="fas fa-times"></i></button>
+      <div class="wc-img"><i class="fas fa-tshirt"></i></div>
+      <div class="wc-body">
+        <div class="wc-cat">Fashion</div>
+        <div class="wc-name">Premium Cotton Hoodie</div>
+        <div class="wc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(43)</span></div>
+        <div class="wc-price-row"><span class="wc-price">$49</span></div>
+        <div class="wc-stock"><span class="stock-dot in"></span><span style="color:var(--success);font-size:12px;font-weight:600;">In Stock</span></div>
+        <div class="wc-footer">
+          <button class="btn-wc-cart" onclick="moveToCart(this,'Cotton Hoodie')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+          <button class="btn-wc-share" onclick="openShareModal()" title="Share"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-card fade-up d5" data-id="5" data-price="45" data-status="low-stock" data-sale="true">
+      <span class="wc-badge sale">-25%</span>
+      <button class="wc-remove" onclick="removeItem(this,'5')" title="Remove"><i class="fas fa-times"></i></button>
+      <div class="wc-img"><i class="fas fa-spa"></i></div>
+      <div class="wc-body">
+        <div class="wc-cat">Beauty</div>
+        <div class="wc-name">Vitamin C Serum Premium</div>
+        <div class="wc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(78)</span></div>
+        <div class="wc-price-row"><span class="wc-price">$45</span><span class="wc-old">$60</span><span class="wc-save">Save $15</span></div>
+        <div class="wc-stock"><span class="stock-dot low"></span><span style="color:var(--accent);font-size:12px;font-weight:600;">Only 8 left!</span></div>
+        <div class="wc-footer">
+          <button class="btn-wc-cart" onclick="moveToCart(this,'Vitamin Serum')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+          <button class="btn-wc-share" onclick="openShareModal()" title="Share"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-card fade-up d6" data-id="6" data-price="129" data-status="in-stock" data-sale="false">
+      <span class="wc-badge new">New</span>
+      <button class="wc-remove" onclick="removeItem(this,'6')" title="Remove"><i class="fas fa-times"></i></button>
+      <div class="wc-img"><i class="fas fa-dumbbell"></i></div>
+      <div class="wc-body">
+        <div class="wc-cat">Sports</div>
+        <div class="wc-name">Smart Fitness Watch V3</div>
+        <div class="wc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(194)</span></div>
+        <div class="wc-price-row"><span class="wc-price">$129</span></div>
+        <div class="wc-stock"><span class="stock-dot in"></span><span style="color:var(--success);font-size:12px;font-weight:600;">In Stock</span></div>
+        <div class="wc-footer">
+          <button class="btn-wc-cart" onclick="moveToCart(this,'Fitness Watch')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+          <button class="btn-wc-share" onclick="openShareModal()" title="Share"><i class="fas fa-share-alt"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid-view -->
+
+  <!-- LIST VIEW -->
+  <div class="wishlist-list" id="list-view" style="display:none;">
+
+    <div class="wish-list-item fade-up" data-id="1" data-price="840" data-status="low-stock" data-sale="true">
+      <div class="wli-img"><i class="fas fa-laptop"></i></div>
+      <div class="wli-body">
+        <div class="wli-info">
+          <div class="wli-cat">Electronics</div>
+          <div class="wli-name">Laptop Pro 15" Ultra Slim</div>
+          <div class="wli-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>4.5 (128 reviews)</span></div>
+          <div class="wli-stock"><span class="stock-dot low"></span><span style="color:var(--accent);font-size:12px;font-weight:600;">Only 5 left!</span></div>
+        </div>
+        <div class="wli-right">
+          <div><div class="wli-old">$1,200</div><div class="wli-price">$840</div><div class="wli-save">Save $360</div></div>
+          <div class="wli-actions">
+            <button class="btn-wli cart" onclick="moveToCart(this,'Laptop Pro')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="btn-wli remove" onclick="removeItem(this,'1')"><i class="fas fa-heart-broken"></i> Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-list-item fade-up" data-id="2" data-price="699" data-status="in-stock" data-sale="false">
+      <div class="wli-img"><i class="fas fa-mobile-alt"></i></div>
+      <div class="wli-body">
+        <div class="wli-info">
+          <div class="wli-cat">Phones</div>
+          <div class="wli-name">SmartPhone Z15 Pro Max</div>
+          <div class="wli-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>5.0 (256 reviews)</span></div>
+          <div class="wli-stock"><span class="stock-dot in"></span><span style="color:var(--success);font-size:12px;font-weight:600;">In Stock</span></div>
+        </div>
+        <div class="wli-right">
+          <div><div class="wli-price">$699</div></div>
+          <div class="wli-actions">
+            <button class="btn-wli cart" onclick="moveToCart(this,'SmartPhone Z15')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="btn-wli remove" onclick="removeItem(this,'2')"><i class="fas fa-heart-broken"></i> Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-list-item fade-up" data-id="3" data-price="96" data-status="in-stock" data-sale="true">
+      <div class="wli-img"><i class="fas fa-headphones"></i></div>
+      <div class="wli-body">
+        <div class="wli-info">
+          <div class="wli-cat">Electronics</div>
+          <div class="wli-name">Wireless ANC Headphones</div>
+          <div class="wli-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>4.0 (87 reviews)</span></div>
+          <div class="wli-stock"><span class="stock-dot in"></span><span style="color:var(--success);font-size:12px;font-weight:600;">In Stock</span></div>
+        </div>
+        <div class="wli-right">
+          <div><div class="wli-old">$120</div><div class="wli-price">$96</div><div class="wli-save">Save $24</div></div>
+          <div class="wli-actions">
+            <button class="btn-wli cart" onclick="moveToCart(this,'Headphones')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="btn-wli remove" onclick="removeItem(this,'3')"><i class="fas fa-heart-broken"></i> Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-list-item fade-up" data-id="5" data-price="45" data-status="low-stock" data-sale="true">
+      <div class="wli-img"><i class="fas fa-spa"></i></div>
+      <div class="wli-body">
+        <div class="wli-info">
+          <div class="wli-cat">Beauty</div>
+          <div class="wli-name">Vitamin C Serum Premium</div>
+          <div class="wli-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>4.0 (78 reviews)</span></div>
+          <div class="wli-stock"><span class="stock-dot low"></span><span style="color:var(--accent);font-size:12px;font-weight:600;">Only 8 left!</span></div>
+        </div>
+        <div class="wli-right">
+          <div><div class="wli-old">$60</div><div class="wli-price">$45</div><div class="wli-save">Save $15</div></div>
+          <div class="wli-actions">
+            <button class="btn-wli cart" onclick="moveToCart(this,'Vitamin Serum')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+            <button class="btn-wli remove" onclick="removeItem(this,'5')"><i class="fas fa-heart-broken"></i> Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /list-view -->
+
+  <!-- EMPTY STATE -->
+  <div class="empty-wishlist" id="empty-wishlist">
+    <div class="empty-heart"><i class="fas fa-heart-broken"></i></div>
+    <h3>Your wishlist is empty</h3>
+    <p>Browse our products and tap the heart icon to save items you love for later.</p>
+    <button class="btn-browse" onclick="window.location='products.html'"><i class="fas fa-shopping-bag"></i> Browse Products</button>
+  </div>
+
+</div><!-- /container -->
+
+<!-- SHARE MODAL -->
+<div class="modal-overlay" id="share-modal" onclick="closeShareModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><i class="fas fa-share-alt" style="color:var(--accent);margin-right:8px;"></i>Share My Wishlist</h3>
+      <button class="modal-close" onclick="document.getElementById('share-modal').classList.remove('show')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">Share your wishlist with friends and family — let them know what you'd love!</p>
+      <div class="share-link-wrap">
+        <input class="share-link-input" id="share-url" value="https://shopzone.com/wishlist/user-123abc" readonly/>
+        <button class="btn-copy-link" onclick="copyShareLink()"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+      <div class="share-socials">
+        <button class="share-social-btn" onclick="showToast('Opening Facebook...')"><i class="fab fa-facebook-f"></i> Facebook</button>
+        <button class="share-social-btn" onclick="showToast('Opening Twitter/X...')"><i class="fab fa-twitter"></i> Twitter</button>
+        <button class="share-social-btn" onclick="showToast('Opening WhatsApp...')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon" id="theme-icon"></i></button>
+<div id="toast"><i class="fas fa-check-circle"></i><span id="toast-msg"></span></div>
+
+<script>
+  /* ── State ── */
+  let removedIds = new Set();
+  let cartCount  = parseInt(localStorage.getItem('cartCount')||'0');
+  document.getElementById('cart-count').textContent = cartCount;
+
+  /* ── Switch View ── */
+  function switchView(v){
+    document.getElementById('grid-view').style.display = v==='grid' ? '' : 'none';
+    document.getElementById('list-view').style.display = v==='list' ? '' : 'none';
+    document.getElementById('tab-grid').classList.toggle('active', v==='grid');
+    document.getElementById('tab-list').classList.toggle('active', v==='list');
+  }
+
+  /* ── Remove item (JS Dynamic Logic — Remove element) ── */
+  function removeItem(btn, id){
+    /* find parent card in both views */
+    const gridCard = document.querySelector(`#grid-view .wish-card[data-id="${id}"]`);
+    const listCard = document.querySelector(`#list-view .wish-list-item[data-id="${id}"]`);
+    [gridCard, listCard].forEach(el => {
+      if(!el) return;
+      el.classList.add('removing');
+      setTimeout(() => el.remove(), 300);
+    });
+    removedIds.add(id);
+    setTimeout(() => { updateStats(); checkEmpty(); }, 350);
+    showToast('Item removed from wishlist');
+  }
+
+  /* ── Move to Cart ── */
+  function moveToCart(btn, name){
+    cartCount++;
+    localStorage.setItem('cartCount', cartCount);
+    document.getElementById('cart-count').textContent = cartCount;
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+    btn.style.background = 'var(--success)';
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1400);
+    showToast('"'+name+'" added to cart!');
+  }
+
+  /* ── Add ALL to cart ── */
+  function addAllToCart(){
+    const visible = document.querySelectorAll('#grid-view .wish-card:not([style*="display: none"])');
+    let count = 0;
+    visible.forEach(card => { if(!removedIds.has(card.dataset.id)) count++; });
+    cartCount += count;
+    localStorage.setItem('cartCount', cartCount);
+    document.getElementById('cart-count').textContent = cartCount;
+    showToast(count + ' items added to cart!');
+  }
+
+  /* ── Clear All (JS Dynamic Logic — Remove all elements) ── */
+  function clearAllWishlist(){
+    document.querySelectorAll('.wish-card, .wish-list-item').forEach(el => {
+      el.classList.add('removing');
+      setTimeout(() => el.remove(), 300);
+    });
+    setTimeout(() => { updateStats(); checkEmpty(); }, 400);
+    showToast('Wishlist cleared');
+  }
+
+  /* ── Filter (JS Dynamic Logic — Show/Hide) ── */
+  function filterWishlist(filter){
+    let shown = 0;
+    document.querySelectorAll('.wish-card, .wish-list-item').forEach(el => {
+      const status = el.dataset.status;
+      const sale   = el.dataset.sale === 'true';
+      let show = false;
+      if(filter === 'all')       show = true;
+      else if(filter === 'on-sale')   show = sale;
+      else if(filter === 'in-stock')  show = status === 'in-stock';
+      else if(filter === 'low-stock') show = status === 'low-stock';
+      el.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    document.getElementById('showing-count').textContent = shown;
+    document.getElementById('no-results') && (document.getElementById('no-results').style.display = shown===0?'block':'none');
+  }
+
+  /* ── Sort (JS Dynamic Logic — Reorder DOM elements) ── */
+  function sortWishlist(by){
+    const grid = document.getElementById('grid-view');
+    const list = document.getElementById('list-view');
+    const sortEl = (container, selector) => {
+      const items = [...container.querySelectorAll(selector)];
+      items.sort((a,b) => {
+        if(by === 'price-asc')  return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+        if(by === 'price-desc') return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+        if(by === 'name')       return a.querySelector('[class$="-name"]').textContent.localeCompare(b.querySelector('[class$="-name"]').textContent);
+        return 0;
+      });
+      items.forEach(el => container.appendChild(el));
+    };
+    sortEl(grid, '.wish-card');
+    sortEl(list, '.wish-list-item');
+    showToast('Sorted!');
+  }
+
+  /* ── Stats update ── */
+  function updateStats(){
+    const cards = document.querySelectorAll('#grid-view .wish-card');
+    let total=0, sale=0, savings=0, low=0;
+    cards.forEach(c => {
+      total++;
+      if(c.dataset.sale==='true') { sale++; }
+      if(c.dataset.status==='low-stock') low++;
+      /* rough savings calculation */
+      const oldEl = c.querySelector('.wc-old');
+      if(oldEl) savings += parseFloat(oldEl.textContent.replace('$','')) - parseFloat(c.dataset.price);
+    });
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-sale').textContent  = sale;
+    document.getElementById('stat-savings').textContent = '$'+savings.toFixed(0);
+    document.getElementById('stat-low').textContent   = low;
+    document.getElementById('showing-count').textContent = total;
+  }
+
+  /* ── Check if empty ── */
+  function checkEmpty(){
+    const remaining = document.querySelectorAll('#grid-view .wish-card').length;
+    document.getElementById('empty-wishlist').classList.toggle('show', remaining === 0);
+  }
+
+  /* ── Share Modal ── */
+  function openShareModal(){
+    document.getElementById('share-modal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeShareModal(e){
+    if(e.target === document.getElementById('share-modal')){
+      document.getElementById('share-modal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+  }
+  function copyShareLink(){
+    const url = document.getElementById('share-url').value;
+    navigator.clipboard.writeText(url).catch(()=>{});
+    showToast('Wishlist link copied!');
+  }
+
+  /* ── Mobile Nav ── */
+  function toggleMobileNav(){
+    const nav=document.getElementById('mobile-nav');
+    const icon=document.getElementById('hamburger-icon');
+    nav.classList.toggle('open');
+    icon.className=nav.classList.contains('open')?'fas fa-times':'fas fa-bars';
+  }
+
+  /* ── Theme ── */
+  function toggleTheme(){
+    document.body.classList.toggle('dark-theme');
+    const isDark=document.body.classList.contains('dark-theme');
+    document.getElementById('theme-icon').className=isDark?'fas fa-sun':'fas fa-moon';
+    localStorage.setItem('theme',isDark?'dark':'light');
+  }
+  if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark-theme');document.getElementById('theme-icon').className='fas fa-sun';}
+
+  /* ── Toast ── */
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    document.getElementById('toast-msg').textContent=msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2600);
+  }
+</script>
+</body>
+</html>

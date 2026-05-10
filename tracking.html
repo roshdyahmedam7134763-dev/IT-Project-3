@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Track Your Order – ShopZone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{
+      --primary:#0d2b55; --primary-light:#1a4480;
+      --accent:#f97316;  --accent-hover:#ea6a05;
+      --bg:#f1f3f6;      --bg-card:#ffffff;
+      --text-main:#1a1a2e; --text-muted:#6b7280;
+      --border:#e2e8f0;  --success:#10b981; --error:#ef4444;
+      --shadow-sm:0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:0 6px 20px rgba(0,0,0,.12);
+      --shadow-lg:0 16px 48px rgba(0,0,0,.18);
+      --radius-sm:6px; --radius-md:12px; --radius-lg:20px;
+      --font:'Poppins',sans-serif; --nav-h:64px; --transition:.25s ease;
+    }
+    body.dark-theme{--bg:#111827;--bg-card:#1f2937;--text-main:#f9fafb;--text-muted:#9ca3af;--border:#374151;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font);background:var(--bg);color:var(--text-main);font-size:15px;line-height:1.6;transition:background var(--transition),color var(--transition);}
+    a{text-decoration:none;color:inherit;}
+    .container{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+    /* NAVBAR */
+    .navbar{background:var(--primary);height:var(--nav-h);display:flex;align-items:center;padding:0 24px;box-shadow:0 2px 16px rgba(0,0,0,.25);position:sticky;top:0;z-index:1000;gap:16px;}
+    .nav-logo{font-size:1.5rem;font-weight:900;color:#fff;letter-spacing:-1px;margin-right:auto;}
+    .nav-logo span{color:var(--accent);}
+    .nav-links{display:flex;gap:2px;}
+    .nav-link{color:rgba(255,255,255,.75);font-size:13.5px;font-weight:500;padding:8px 12px;border-radius:var(--radius-sm);transition:all var(--transition);white-space:nowrap;}
+    .nav-link:hover{background:rgba(255,255,255,.1);color:#fff;}
+    .nav-link.active{color:var(--accent);background:rgba(249,115,22,.12);}
+    .nav-icons{display:flex;gap:4px;}
+    .nav-icon-btn{background:rgba(255,255,255,.08);border:none;color:#fff;width:38px;height:38px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:background var(--transition);position:relative;}
+    .nav-icon-btn:hover{background:rgba(255,255,255,.2);}
+    .nav-badge{position:absolute;top:4px;right:4px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+    .nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:20px;cursor:pointer;}
+    .mobile-nav{display:none;flex-direction:column;background:var(--primary);padding:12px 16px 20px;gap:4px;}
+    .mobile-nav.open{display:flex;}
+    .mobile-nav .nav-link{display:block;padding:10px 14px;}
+
+    /* HERO */
+    .track-hero{background:linear-gradient(135deg,#0d2b55 0%,#1a4480 100%);padding:56px 0 80px;position:relative;overflow:hidden;text-align:center;}
+    .track-hero::before{content:'';position:absolute;right:-80px;top:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(249,115,22,.15) 0%,transparent 70%);}
+    .track-hero::after{content:'';position:absolute;left:-60px;bottom:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,255,255,.04) 0%,transparent 70%);}
+    .track-hero-inner{position:relative;z-index:1;}
+    .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.6);margin-bottom:14px;justify-content:center;}
+    .breadcrumb a{color:rgba(255,255,255,.6);}
+    .breadcrumb a:hover{color:#fff;}
+    .breadcrumb i{font-size:10px;}
+    .track-hero h1{font-size:2rem;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:8px;}
+    .track-hero p{color:rgba(255,255,255,.7);font-size:14px;margin-bottom:32px;}
+
+    /* SEARCH BOX */
+    .search-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:28px 32px;box-shadow:var(--shadow-lg);max-width:680px;margin:0 auto;position:relative;z-index:2;margin-top:-40px;}
+    .search-label{font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:10px;display:block;}
+    .search-row{display:flex;gap:10px;}
+    .track-input{flex:1;padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:14px;color:var(--text-main);background:var(--bg-card);outline:none;transition:border-color var(--transition),box-shadow var(--transition);}
+    .track-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,43,85,.08);}
+    .track-input.is-error{border-color:var(--error);}
+    .btn-track{padding:12px 28px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:all var(--transition);}
+    .btn-track:hover{background:var(--accent-hover);transform:translateY(-1px);}
+    .btn-track.loading{pointer-events:none;opacity:.8;}
+    .track-error{font-size:12px;color:var(--error);margin-top:7px;display:none;align-items:center;gap:5px;font-weight:500;}
+    .track-error.show{display:flex;}
+    .quick-ids{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap;}
+    .quick-label{font-size:12px;color:var(--text-muted);}
+    .quick-id{font-size:12px;font-weight:700;color:var(--accent);cursor:pointer;background:rgba(249,115,22,.08);padding:3px 10px;border-radius:20px;border:1px solid rgba(249,115,22,.2);transition:all var(--transition);}
+    .quick-id:hover{background:var(--accent);color:#fff;}
+
+    /* MAIN CONTENT */
+    .track-main{padding:40px 0 80px;}
+
+    /* RESULT (hidden by default, shown by JS) */
+    .track-result{display:none;}
+    .track-result.show{display:block;}
+
+    /* STATUS HEADER CARD */
+    .status-header-card{background:var(--bg-card);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);margin-bottom:24px;border:1px solid var(--border);}
+    .shc-top{padding:24px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--border);}
+    .shc-left{}
+    .shc-order-id{font-size:1rem;font-weight:800;color:var(--primary);}
+    .dark-theme .shc-order-id{color:#60a5fa;}
+    .shc-date{font-size:13px;color:var(--text-muted);margin-top:2px;}
+    .big-status{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:30px;font-size:15px;font-weight:800;}
+    .big-status.shipped{background:rgba(249,115,22,.1);color:var(--accent);}
+    .big-status.delivered{background:rgba(16,185,129,.1);color:var(--success);}
+    .big-status.processing{background:rgba(13,43,85,.1);color:var(--primary);}
+    .big-status.out-for-delivery{background:rgba(245,158,11,.1);color:#d97706;}
+
+    /* PROGRESS BAR */
+    .shc-progress{padding:28px 28px 24px;}
+    .progress-steps{display:flex;align-items:flex-start;justify-content:space-between;position:relative;}
+    .progress-steps::before{content:'';position:absolute;top:20px;left:5%;right:5%;height:3px;background:var(--border);z-index:0;}
+    .progress-fill{position:absolute;top:20px;left:5%;height:3px;background:linear-gradient(90deg,var(--success),var(--accent));z-index:1;transition:width 1s ease;}
+    .ps-item{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;position:relative;z-index:2;}
+    .ps-dot{width:42px;height:42px;border-radius:50%;border:3px solid var(--border);background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-size:16px;transition:all var(--transition);}
+    .ps-item.done .ps-dot{border-color:var(--success);background:var(--success);color:#fff;}
+    .ps-item.active .ps-dot{border-color:var(--accent);background:var(--accent);color:#fff;box-shadow:0 0 0 5px rgba(249,115,22,.2);}
+    .ps-item.pending .ps-dot{color:var(--text-muted);}
+    .ps-label{font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;max-width:80px;}
+    .ps-item.done .ps-label{color:var(--success);}
+    .ps-item.active .ps-label{color:var(--accent);}
+    .ps-date{font-size:10px;color:var(--text-muted);text-align:center;}
+
+    /* GRID LAYOUT */
+    .track-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;}
+
+    /* TIMELINE CARD */
+    .card{background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:20px;}
+    .card-header{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;}
+    .card-header h3{font-size:14px;font-weight:700;color:var(--text-main);}
+    .card-header i{color:var(--accent);font-size:16px;}
+    .card-body{padding:20px 22px;}
+
+    /* Timeline */
+    .timeline{display:flex;flex-direction:column;}
+    .tl-row{display:flex;gap:16px;position:relative;}
+    .tl-row:not(:last-child) .tl-line-v{position:absolute;left:15px;top:34px;width:2px;bottom:-4px;background:var(--border);z-index:0;}
+    .tl-row.done:not(:last-child) .tl-line-v{background:var(--success);}
+    .tl-row.active:not(:last-child) .tl-line-v{background:linear-gradient(180deg,var(--accent),var(--border));}
+    .tl-icon-wrap{flex-shrink:0;position:relative;z-index:1;}
+    .tl-icon{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-muted);transition:all var(--transition);}
+    .tl-row.done .tl-icon{border-color:var(--success);background:var(--success);color:#fff;}
+    .tl-row.active .tl-icon{border-color:var(--accent);background:var(--accent);color:#fff;box-shadow:0 0 0 4px rgba(249,115,22,.15);}
+    .tl-content{padding-bottom:22px;flex:1;}
+    .tl-event{font-size:14px;font-weight:700;color:var(--text-main);}
+    .tl-row.active .tl-event{color:var(--accent);}
+    .tl-location{font-size:13px;color:var(--text-muted);margin-top:2px;}
+    .tl-time{font-size:12px;color:var(--text-muted);margin-top:3px;display:flex;align-items:center;gap:4px;}
+    .tl-time i{font-size:10px;}
+
+    /* PACKAGE TABLE */
+    .pkg-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+    .pkg-table th{background:var(--bg);padding:10px 12px;text-align:left;font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);}
+    .pkg-table td{padding:12px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+    .pkg-table tr:last-child td{border-bottom:none;}
+    .pkg-icon{width:34px;height:34px;background:var(--bg);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--primary-light);border:1px solid var(--border);margin-right:8px;float:left;}
+    .pkg-name{font-weight:600;color:var(--text-main);}
+    .pkg-variant{font-size:12px;color:var(--text-muted);}
+    .pkg-price{font-weight:700;color:var(--primary);}
+    .dark-theme .pkg-price{color:#60a5fa;}
+
+    /* DELIVERY INFO CARD */
+    .info-rows{display:flex;flex-direction:column;gap:0;}
+    .info-row{display:flex;align-items:flex-start;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);gap:12px;}
+    .info-row:last-child{border-bottom:none;}
+    .ir-label{font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:7px;flex-shrink:0;}
+    .ir-label i{color:var(--accent);width:14px;}
+    .ir-value{font-size:13.5px;font-weight:600;color:var(--text-main);text-align:right;}
+
+    /* MAP PLACEHOLDER */
+    .map-placeholder{height:200px;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.7);gap:10px;position:relative;overflow:hidden;margin-top:16px;}
+    .map-placeholder::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+    .map-pin{font-size:36px;color:var(--accent);position:relative;z-index:1;animation:bounce .8s ease infinite alternate;}
+    @keyframes bounce{from{transform:translateY(0);}to{transform:translateY(-8px);}}
+    .map-label{font-size:14px;font-weight:600;position:relative;z-index:1;}
+    .map-sub{font-size:12px;opacity:.7;position:relative;z-index:1;}
+
+    /* ACTIONS */
+    .action-btns{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+    .btn-full{width:100%;padding:11px;border-radius:var(--radius-sm);font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:all var(--transition);}
+    .btn-full.primary{background:var(--accent);color:#fff;}
+    .btn-full.primary:hover{background:var(--accent-hover);transform:translateY(-1px);}
+    .btn-full.outline{background:transparent;color:var(--primary);border:2px solid var(--primary);}
+    .btn-full.outline:hover{background:var(--primary);color:#fff;}
+    .btn-full.ghost{background:var(--bg);color:var(--text-muted);border:1.5px solid var(--border);}
+    .btn-full.ghost:hover{background:var(--border);}
+
+    /* TOAST + THEME */
+    #toast{position:fixed;bottom:28px;right:28px;background:var(--primary);color:#fff;padding:14px 20px;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);z-index:9999;max-width:300px;}
+    #toast.show{transform:translateY(0);opacity:1;}
+    #toast i{color:var(--accent);font-size:18px;}
+    #theme-toggle{position:fixed;bottom:28px;left:28px;background:var(--primary);color:#fff;border:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;box-shadow:var(--shadow-md);z-index:9998;transition:background var(--transition),transform var(--transition);}
+    #theme-toggle:hover{background:var(--accent);transform:scale(1.1) rotate(20deg);}
+
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    .fade-up{animation:fadeInUp .45s ease both;}
+    .d1{animation-delay:.05s;} .d2{animation-delay:.1s;} .d3{animation-delay:.15s;}
+
+    @media(max-width:900px){.track-grid{grid-template-columns:1fr;}}
+    @media(max-width:768px){.nav-links{display:none;}.nav-hamburger{display:block;}.progress-steps{gap:0;}.ps-label,.ps-date{display:none;}.search-row{flex-direction:column;}.btn-track{width:100%;justify-content:center;}}
+    @media(max-width:480px){.shc-top{flex-direction:column;}.ps-dot{width:32px;height:32px;font-size:13px;}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Shop<span>Zone</span></a>
+  <div class="nav-links">
+    <a href="index.html"    class="nav-link">Home</a>
+    <a href="products.html" class="nav-link">Products</a>
+    <a href="deals.html"    class="nav-link">Deals</a>
+    <a href="blog.html"     class="nav-link">Blog</a>
+    <a href="contact.html"  class="nav-link">Contact</a>
+  </div>
+  <div class="nav-icons">
+    <button class="nav-icon-btn" onclick="window.location='search.html'"><i class="fas fa-search"></i></button>
+    <button class="nav-icon-btn" onclick="window.location='cart.html'">
+      <i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cart-count">0</span>
+    </button>
+    <button class="nav-icon-btn" onclick="window.location='login.html'"><i class="fas fa-user"></i></button>
+  </div>
+  <button class="nav-hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars" id="hamburger-icon"></i></button>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="products.html" class="nav-link">Products</a>
+  <a href="deals.html" class="nav-link">Deals</a>
+  <a href="blog.html" class="nav-link">Blog</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<div class="track-hero">
+  <div class="container">
+    <div class="track-hero-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><i class="fas fa-chevron-right"></i>
+        <span>Track Order</span>
+      </div>
+      <h1><i class="fas fa-truck" style="color:var(--accent);margin-right:10px;"></i>Track Your Order</h1>
+      <p>Enter your order ID or tracking number to get real-time delivery updates.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH CARD (floating over hero) -->
+<div class="container">
+  <div class="search-card fade-up">
+    <label class="search-label">Order ID or Tracking Number</label>
+    <div class="search-row">
+      <input type="text" id="track-input" class="track-input" placeholder="e.g. SZ-789123 or TRK-4829301" oninput="clearTrackError()"/>
+      <button class="btn-track" id="track-btn" onclick="trackOrder()">
+        <i class="fas fa-search"></i> Track Order
+      </button>
+    </div>
+    <div class="track-error" id="track-error">
+      <i class="fas fa-exclamation-circle"></i><span id="track-error-msg"></span>
+    </div>
+    <div class="quick-ids">
+      <span class="quick-label">Try demo IDs:</span>
+      <span class="quick-id" onclick="quickTrack('SZ-789123')">SZ-789123</span>
+      <span class="quick-id" onclick="quickTrack('SZ-790456')">SZ-790456</span>
+      <span class="quick-id" onclick="quickTrack('SZ-791789')">SZ-791789</span>
+    </div>
+  </div>
+</div>
+
+<!-- TRACK RESULT -->
+<div class="track-main">
+  <div class="container">
+    <div class="track-result" id="track-result">
+
+      <!-- STATUS HEADER -->
+      <div class="status-header-card fade-up">
+        <div class="shc-top">
+          <div class="shc-left">
+            <div class="shc-order-id" id="res-order-id">#SZ-789123</div>
+            <div class="shc-date" id="res-order-date"><i class="fas fa-calendar-alt"></i> Placed on Apr 18, 2026</div>
+          </div>
+          <div class="big-status" id="res-big-status"></div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="shc-progress">
+          <div class="progress-steps" id="progress-steps">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+            <div class="ps-item" id="ps-1">
+              <div class="ps-dot"><i class="fas fa-box"></i></div>
+              <div class="ps-label">Order Placed</div>
+              <div class="ps-date" id="ps-date-1"></div>
+            </div>
+            <div class="ps-item" id="ps-2">
+              <div class="ps-dot"><i class="fas fa-credit-card"></i></div>
+              <div class="ps-label">Confirmed</div>
+              <div class="ps-date" id="ps-date-2"></div>
+            </div>
+            <div class="ps-item" id="ps-3">
+              <div class="ps-dot"><i class="fas fa-warehouse"></i></div>
+              <div class="ps-label">Packed</div>
+              <div class="ps-date" id="ps-date-3"></div>
+            </div>
+            <div class="ps-item" id="ps-4">
+              <div class="ps-dot"><i class="fas fa-truck"></i></div>
+              <div class="ps-label">Shipped</div>
+              <div class="ps-date" id="ps-date-4"></div>
+            </div>
+            <div class="ps-item" id="ps-5">
+              <div class="ps-dot"><i class="fas fa-home"></i></div>
+              <div class="ps-label">Delivered</div>
+              <div class="ps-date" id="ps-date-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN GRID -->
+      <div class="track-grid">
+
+        <!-- LEFT -->
+        <div>
+
+          <!-- TIMELINE -->
+          <div class="card fade-up d1">
+            <div class="card-header"><i class="fas fa-map-marked-alt"></i><h3>Tracking History</h3></div>
+            <div class="card-body">
+              <div class="timeline" id="track-timeline"></div>
+            </div>
+          </div>
+
+          <!-- ORDER ITEMS TABLE (Advanced table with nested elements) -->
+          <div class="card fade-up d2">
+            <div class="card-header"><i class="fas fa-box-open"></i><h3>Package Contents</h3></div>
+            <div class="card-body" style="padding:0;">
+              <table class="pkg-table" id="pkg-table">
+                <thead><tr><th>Product</th><th>Qty</th><th>Price</th></tr></thead>
+                <tbody id="pkg-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div>
+
+          <!-- DELIVERY INFO -->
+          <div class="card fade-up d1">
+            <div class="card-header"><i class="fas fa-info-circle"></i><h3>Delivery Information</h3></div>
+            <div class="card-body">
+              <div class="info-rows" id="delivery-info"></div>
+
+              <!-- Map placeholder with image map concept -->
+              <div class="map-placeholder">
+                <div class="map-pin"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="map-label">Live Tracking Map</div>
+                <div class="map-sub">Your package is on the way</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="card fade-up d2">
+            <div class="card-header"><i class="fas fa-tools"></i><h3>Need Help?</h3></div>
+            <div class="card-body">
+              <div class="action-btns">
+                <button class="btn-full primary" onclick="showToast('Opening live chat...')">
+                  <i class="fas fa-comments"></i> Chat with Support
+                </button>
+                <button class="btn-full outline" onclick="window.location='order-history.html'">
+                  <i class="fas fa-history"></i> View All Orders
+                </button>
+                <button class="btn-full ghost" onclick="showToast('Delivery reschedule request sent!')">
+                  <i class="fas fa-calendar-alt"></i> Reschedule Delivery
+                </button>
+                <button class="btn-full ghost" onclick="window.location='contact.html'">
+                  <i class="fas fa-flag"></i> Report a Problem
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /track-result -->
+
+    <!-- EMPTY / INTRO STATE -->
+    <div id="intro-state" style="text-align:center;padding:60px 0;">
+      <div style="font-size:72px;color:var(--border);margin-bottom:20px;"><i class="fas fa-truck"></i></div>
+      <h3 style="font-size:1.3rem;font-weight:800;color:var(--text-main);">Enter an Order ID above</h3>
+      <p style="color:var(--text-muted);font-size:14px;margin-top:8px;max-width:380px;margin-left:auto;margin-right:auto;">
+        Use a demo ID like <b style="color:var(--accent);">SZ-789123</b> to see the full tracking experience.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<button id="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon" id="theme-icon"></i></button>
+<div id="toast"><i class="fas fa-check-circle"></i><span id="toast-msg"></span></div>
+
+<script>
+  /* ── Cart ── */
+  document.getElementById('cart-count').textContent = localStorage.getItem('cartCount')||'0';
+
+  /* ── Orders Data ── */
+  const TRACKING_DATA = {
+    'SZ-789123':{
+      status:'delivered', statusLabel:'Delivered', date:'Apr 18, 2026',
+      eta:'Delivered on Apr 21, 2026',
+      carrier:'ShopZone Express', trackNum:'TRK-4829301',
+      address:'123 Nile St, Cairo, Egypt', weight:'2.4 kg',
+      steps:[100,100,100,100,100], activeStep:5,
+      stepDates:['Apr 18','Apr 18','Apr 19','Apr 21','Apr 21'],
+      items:[
+        {icon:'fa-laptop',    name:'Laptop Pro 15"',    variant:'Space Gray · 512GB', qty:1, price:840},
+        {icon:'fa-headphones',name:'ANC Headphones',    variant:'Midnight Black',      qty:2, price:96 },
+        {icon:'fa-tshirt',    name:'Premium Hoodie',    variant:'Navy · Size L',       qty:1, price:49 },
+      ],
+      timeline:[
+        {event:'Delivered Successfully',    location:'Cairo, Egypt — Recipient',  time:'Apr 21 · 2:45 PM', done:true, icon:'fa-home'},
+        {event:'Out for Delivery',          location:'Cairo Distribution Hub',   time:'Apr 21 · 8:00 AM', done:true, icon:'fa-truck'},
+        {event:'Arrived at Delivery Hub',   location:'Cairo, Egypt',              time:'Apr 20 · 11:30 PM',done:true, icon:'fa-warehouse'},
+        {event:'In Transit',                location:'Alexandria → Cairo',        time:'Apr 20 · 6:00 AM', done:true, icon:'fa-road'},
+        {event:'Dispatched from Warehouse', location:'Alexandria Warehouse',      time:'Apr 19 · 11:30 AM',done:true, icon:'fa-warehouse'},
+        {event:'Payment Confirmed',         location:'ShopZone HQ',               time:'Apr 18 · 9:15 AM', done:true, icon:'fa-credit-card'},
+        {event:'Order Placed',              location:'Online — ShopZone.com',     time:'Apr 18 · 9:12 AM', done:true, icon:'fa-box'},
+      ],
+    },
+    'SZ-790456':{
+      status:'shipped', statusLabel:'Shipped — On the Way!', date:'Apr 20, 2026',
+      eta:'Expected: Apr 24, 2026',
+      carrier:'ShopZone Express', trackNum:'TRK-5930412',
+      address:'456 Pyramid Ave, Giza, Egypt', weight:'0.8 kg',
+      steps:[100,100,100,60,0], activeStep:4,
+      stepDates:['Apr 20','Apr 20','Apr 21','Today','—'],
+      items:[
+        {icon:'fa-mobile-alt',name:'SmartPhone Z15 Pro Max',variant:'Midnight · 256GB',qty:1,price:699},
+      ],
+      timeline:[
+        {event:'Out for Delivery',          location:'Giza Hub — Expected Today',  time:'Expected Apr 24', done:false, active:true, icon:'fa-truck'},
+        {event:'Arrived at Local Hub',      location:'Giza Distribution Center',  time:'Apr 23 · 6:00 AM', done:true, icon:'fa-warehouse'},
+        {event:'In Transit',                location:'Cairo → Giza',              time:'Apr 22 · 10:00 PM',done:true, icon:'fa-road'},
+        {event:'Dispatched from Warehouse', location:'Cairo Main Warehouse',      time:'Apr 21 · 10:00 AM',done:true, icon:'fa-warehouse'},
+        {event:'Payment Confirmed',         location:'ShopZone HQ',               time:'Apr 20 · 3:02 PM', done:true, icon:'fa-credit-card'},
+        {event:'Order Placed',              location:'Online — ShopZone.com',     time:'Apr 20 · 3:00 PM', done:true, icon:'fa-box'},
+      ],
+    },
+    'SZ-791789':{
+      status:'processing', statusLabel:'Processing Order', date:'Apr 22, 2026',
+      eta:'Expected: Apr 26–28, 2026',
+      carrier:'Pending Assignment', trackNum:'Pending',
+      address:'789 Delta Rd, Alexandria, Egypt', weight:'0.3 kg',
+      steps:[100,30,0,0,0], activeStep:2,
+      stepDates:['Apr 22','Today','—','—','—'],
+      items:[
+        {icon:'fa-dumbbell',name:'Smart Fitness Watch V3',variant:'Black · Standard',qty:1,price:129},
+      ],
+      timeline:[
+        {event:'Preparing Your Package',  location:'ShopZone Warehouse',     time:'Apr 22 · 7:00 PM', done:false, active:true, icon:'fa-box-open'},
+        {event:'Order Confirmed',         location:'ShopZone HQ',            time:'Apr 22 · 6:35 PM', done:true,  icon:'fa-check-circle'},
+        {event:'Order Placed',            location:'Online — ShopZone.com',  time:'Apr 22 · 6:30 PM', done:true,  icon:'fa-box'},
+      ],
+    },
+  };
+
+  /* ── Quick Track ── */
+  function quickTrack(id){
+    document.getElementById('track-input').value = id;
+    trackOrder();
+  }
+
+  /* ── Track Order — Custom JS Validation ── */
+  function trackOrder(){
+    const raw = document.getElementById('track-input').value.trim();
+    clearTrackError();
+
+    /* Validation (no HTML5 built-in) */
+    if(!raw){
+      showTrackError('Please enter an Order ID or Tracking Number.');
+      document.getElementById('track-input').classList.add('is-error');
+      return;
+    }
+    if(raw.length < 5){
+      showTrackError('ID must be at least 5 characters long.');
+      document.getElementById('track-input').classList.add('is-error');
+      return;
+    }
+    if(!/^[a-zA-Z0-9\-]+$/.test(raw)){
+      showTrackError('Only letters, numbers and dashes are allowed.');
+      document.getElementById('track-input').classList.add('is-error');
+      return;
+    }
+
+    /* Loading state */
+    const btn = document.getElementById('track-btn');
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Searching...';
+
+    setTimeout(() => {
+      btn.classList.remove('loading');
+      btn.innerHTML = '<i class="fas fa-search"></i> Track Order';
+
+      const id = raw.toUpperCase();
+      const order = TRACKING_DATA[id];
+
+      if(!order){
+        showTrackError('No order found with ID "'+raw+'". Please check and try again. Use SZ-789123 for demo.');
+        document.getElementById('track-input').classList.add('is-error');
+        return;
+      }
+
+      renderTracking(id, order);
+    }, 1200);
+  }
+
+  /* ── Render Tracking Result ── */
+  function renderTracking(id, o){
+    document.getElementById('intro-state').style.display = 'none';
+    document.getElementById('track-result').classList.add('show');
+
+    /* Header */
+    document.getElementById('res-order-id').textContent = '#' + id;
+    document.getElementById('res-order-date').innerHTML = '<i class="fas fa-calendar-alt"></i> Placed on ' + o.date;
+
+    const statusClasses = {delivered:'delivered',shipped:'shipped',processing:'processing','out-for-delivery':'out-for-delivery'};
+    const statusIcons   = {delivered:'fa-check-circle',shipped:'fa-truck',processing:'fa-hourglass-half','out-for-delivery':'fa-truck'};
+    const sEl = document.getElementById('res-big-status');
+    sEl.className = 'big-status ' + (statusClasses[o.status]||'processing');
+    sEl.innerHTML = `<i class="fas ${statusIcons[o.status]||'fa-box'}"></i> ${o.statusLabel}`;
+
+    /* Progress steps */
+    for(let i=1;i<=5;i++){
+      const el = document.getElementById('ps-'+i);
+      el.className = 'ps-item ' + (i < o.activeStep ? 'done' : i === o.activeStep ? 'active' : 'pending');
+      document.getElementById('ps-date-'+i).textContent = o.stepDates[i-1] || '';
+    }
+    /* Animate progress fill */
+    const fillPct = ((o.activeStep - 1) / 4) * 90;
+    setTimeout(()=>{ document.getElementById('progress-fill').style.width = fillPct+'%'; }, 200);
+
+    /* Timeline */
+    document.getElementById('track-timeline').innerHTML = o.timeline.map(t => `
+      <div class="tl-row ${t.done?'done':''} ${t.active?'active':''}">
+        <div class="tl-line-v"></div>
+        <div class="tl-icon-wrap">
+          <div class="tl-icon"><i class="fas ${t.icon}"></i></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-event">${t.event}</div>
+          <div class="tl-location"><i class="fas fa-map-marker-alt" style="color:var(--accent);font-size:11px;"></i> ${t.location}</div>
+          <div class="tl-time"><i class="fas fa-clock"></i>${t.time}</div>
+        </div>
+      </div>`).join('');
+
+    /* Package contents table — nesting elements in table */
+    document.getElementById('pkg-tbody').innerHTML = o.items.map(item => `
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="pkg-icon"><i class="fas ${item.icon}"></i></div>
+            <div><div class="pkg-name">${item.name}</div><div class="pkg-variant">${item.variant}</div></div>
+          </div>
+        </td>
+        <td style="font-weight:600;color:var(--text-muted);">${item.qty}</td>
+        <td class="pkg-price">$${item.price.toFixed(2)}</td>
+      </tr>`).join('');
+
+    /* Delivery info */
+    document.getElementById('delivery-info').innerHTML = `
+      <div class="info-row"><span class="ir-label"><i class="fas fa-map-marker-alt"></i> Delivery Address</span><span class="ir-value">${o.address}</span></div>
+      <div class="info-row"><span class="ir-label"><i class="fas fa-truck"></i> Carrier</span><span class="ir-value">${o.carrier}</span></div>
+      <div class="info-row"><span class="ir-label"><i class="fas fa-barcode"></i> Tracking No.</span><span class="ir-value" style="font-family:monospace;">${o.trackNum}</span></div>
+      <div class="info-row"><span class="ir-label"><i class="fas fa-weight"></i> Package Weight</span><span class="ir-value">${o.weight}</span></div>
+      <div class="info-row"><span class="ir-label"><i class="fas fa-calendar-check"></i> Estimated Delivery</span><span class="ir-value" style="color:var(--accent);">${o.eta}</span></div>
+    `;
+
+    showToast('Order #'+id+' tracking loaded!');
+    document.getElementById('track-result').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  /* ── Error helpers ── */
+  function showTrackError(msg){
+    document.getElementById('track-error-msg').textContent = msg;
+    document.getElementById('track-error').classList.add('show');
+  }
+  function clearTrackError(){
+    document.getElementById('track-error').classList.remove('show');
+    document.getElementById('track-input').classList.remove('is-error');
+  }
+
+  /* ── Mobile Nav ── */
+  function toggleMobileNav(){
+    const nav=document.getElementById('mobile-nav');
+    const icon=document.getElementById('hamburger-icon');
+    nav.classList.toggle('open');
+    icon.className=nav.classList.contains('open')?'fas fa-times':'fas fa-bars';
+  }
+
+  /* ── Theme ── */
+  function toggleTheme(){
+    document.body.classList.toggle('dark-theme');
+    const isDark=document.body.classList.contains('dark-theme');
+    document.getElementById('theme-icon').className=isDark?'fas fa-sun':'fas fa-moon';
+    localStorage.setItem('theme',isDark?'dark':'light');
+  }
+  if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark-theme');document.getElementById('theme-icon').className='fas fa-sun';}
+
+  /* ── Toast ── */
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    document.getElementById('toast-msg').textContent=msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2600);
+  }
+
+  /* Enter key */
+  document.getElementById('track-input').addEventListener('keydown', e=>{
+    if(e.key==='Enter') trackOrder();
+  });
+</script>
+</body>
+</html>
